@@ -121,40 +121,44 @@ Error generating stack: `+n.message+`
 banana, 香蕉
 elephant /ˈelɪfənt/ 大象`}),r.jsxs("div",{children:[r.jsx("label",{htmlFor:"bulk-words",className:"font-bold",children:"粘贴单词表（一次最多 200 个）"}),r.jsx("textarea",{id:"bulk-words",value:a,onChange:(f)=>{n(f.target.value),o(null)},rows:8,placeholder:"在这里粘贴，一行一个词…",autoCapitalize:"none",autoCorrect:"off",spellCheck:!1,className:`${ia} mt-1.5 resize-y leading-relaxed`})]}),a.trim()&&r.jsxs("p",{className:"font-bold","aria-live":"polite",children:["识别到 ",u.words.length," 个词",u.bad.length>0&&r.jsxs("span",{className:"text-[var(--ink-coral)]",children:["，有 ",u.bad.length," 行没看懂（比如「",u.bad[0],"」），会被跳过"]})]}),r.jsx(so,{message:i}),s&&r.jsx("p",{role:"status",className:"animate-pop rounded-2xl bg-[var(--soft-green)] px-4 py-3 font-bold text-[var(--ink-green)]",children:s}),s?r.jsx("button",{type:"button",onClick:()=>e.onSaved(s),className:"btn-chunky min-h-14 w-full bg-[var(--grass)] py-4 text-xl text-white",children:"完成，去看看"}):r.jsx("button",{type:"button",disabled:u.words.length===0||c.isPending,onClick:()=>{l(null),c.mutate()},className:"btn-chunky min-h-14 w-full bg-[var(--grape)] py-4 text-xl text-white",children:c.isPending?"导入中…":u.words.length>0?`导入这 ${Math.min(u.words.length,200)} 个词`:"先粘贴单词表"})]})})}function k0(e){let t=Ze(),[a,n]=M.useState(e.initialBook==="__new__"?e.currentBookCode:e.initialBook),[i,l]=M.useState(""),[s,o]=M.useState(null),[u,c]=M.useState(null),[f,y]=M.useState(e.initialBook==="__new__"),[m,g]=M.useState(!1),[w,k]=M.useState(!1),[z,p]=M.useState(null),[d,b]=M.useState(!1),[h,v]=M.useState(""),[C,N]=M.useState("\uD83D\uDCD2"),[T,E]=M.useState(!1),[A,Z]=M.useState(null),B=e.books.find((O)=>O.code===a)??e.books[0],Ee=e.allWords.filter((O)=>O.bookCode===B.code),L=i.trim().toLowerCase(),kt=L?e.allWords.filter((O)=>O.w.toLowerCase().includes(L)||O.m.includes(L)).slice(0,60):null,x=Xe({mutationFn:()=>ze.updateCustomBook({id:B.code,name:h.trim(),icon:C}),onSuccess:()=>{t.invalidateQueries({queryKey:["state"]}),b(!1),c("✅ 单词本改好啦")},onError:(O)=>Z(O instanceof Error?O.message:"修改失败，再试一次吧")}),D=Xe({mutationFn:()=>ze.deleteCustomBook({id:B.code}),onSuccess:()=>{t.invalidateQueries({queryKey:["state"]}),E(!1),n("s3a"),c("\uD83D\uDDD1️ 单词本已删除")},onError:(O)=>Z(O instanceof Error?O.message:"删除失败，再试一次吧")}),U=Xe({mutationFn:(O)=>ze.deleteCustomWord({id:O}),onSuccess:()=>{t.invalidateQueries({queryKey:["state"]}),o(null),c("\uD83D\uDDD1️ 这个词已删掉")},onError:(O)=>Z(O instanceof Error?O.message:"删除失败，再试一次吧")});function ue(O){n(O),b(!1),E(!1),Z(null)}return r.jsxs("div",{children:[r.jsx("h1",{className:"font-display text-3xl",children:"\uD83D\uDCDA 单词本"}),r.jsx("p",{className:"mt-1 text-sm font-semibold text-[var(--dim)]",children:"课本词 + 自己的单词本 · 点卡片听发音"}),r.jsxs("label",{className:"card-chunky mt-4 flex min-h-14 items-center gap-2 px-4",children:[r.jsx("span",{className:"text-xl","aria-hidden":!0,children:"\uD83D\uDD0D"}),r.jsx("input",{"aria-label":"搜索单词",value:i,onChange:(O)=>l(O.target.value),placeholder:"搜单词或中文，比如 apple / 苹果",className:"w-full bg-transparent py-3 text-base font-semibold outline-none placeholder:text-[var(--dim)]"}),i&&r.jsx("button",{type:"button","aria-label":"清空搜索",onClick:()=>l(""),className:"flex h-11 w-11 shrink-0 items-center justify-center text-xl",children:"✖️"})]}),u&&r.jsxs("div",{role:"status",className:"animate-pop mt-4 flex items-center justify-between gap-3 rounded-3xl bg-[var(--soft-green)] px-4 py-3 font-bold text-[var(--ink-green)]",children:[r.jsx("span",{children:u}),r.jsx("button",{type:"button","aria-label":"关闭提示",onClick:()=>c(null),className:"flex h-9 w-9 shrink-0 items-center justify-center",children:"✖️"})]}),kt?r.jsxs("section",{"aria-label":"搜索结果",className:"mt-5",children:[r.jsxs("h2",{className:"font-display text-xl",children:["找到 ",kt.length," 个词"]}),kt.length===0&&r.jsx("p",{className:"mt-3 font-semibold text-[var(--dim)]",children:"没有找到这个词，换个拼法试试？也可以把它加进自己的单词本。"}),r.jsx(Tc,{words:kt,progressMap:e.progressMap,onSelect:o,showBook:!0})]}):r.jsxs(r.Fragment,{children:[r.jsxs("div",{className:"mt-4 grid grid-cols-3 gap-2.5 sm:flex sm:flex-wrap",role:"group","aria-label":"选择单词本",children:[e.books.map((O)=>r.jsxs("button",{type:"button","aria-pressed":O.code===B.code,onClick:()=>ue(O.code),className:`btn-chunky min-h-12 px-2 py-3 text-[0.95rem] leading-tight sm:px-4 sm:text-base ${O.code===B.code?"bg-[var(--grape)] text-white":"bg-[var(--surface)]"}`,children:[O.icon?`${O.icon} `:"",O.name]},O.code)),r.jsx("button",{type:"button",onClick:()=>y(!0),className:"btn-chunky min-h-12 border-[3px] border-dashed border-[var(--grape)] bg-[var(--surface)] px-2 py-3 text-[0.95rem] leading-tight text-[var(--grape)] sm:px-4 sm:text-base",children:"➕ 新建单词本"})]}),B.custom?r.jsxs("section",{"aria-label":`${B.name} 管理`,className:"mt-6",children:[r.jsxs("div",{className:"card-chunky p-4 sm:p-5",children:[r.jsxs("div",{className:"flex flex-wrap items-center justify-between gap-3",children:[r.jsxs("h2",{className:"font-display text-2xl",children:[B.icon," ",B.name,r.jsxs("span",{className:"ml-2 align-middle text-base font-bold text-[var(--dim)]",children:[Ee.length," 个词"]})]}),Ee.length>0&&r.jsx("button",{type:"button","aria-label":`练习 ${B.name}`,onClick:()=>e.onUnitPractice(B.code,1),className:"btn-chunky min-h-12 bg-[var(--coral)] px-5 py-3 text-base text-white",children:"\uD83C\uDFAE 开始背"})]}),r.jsxs("div",{className:"mt-4 grid grid-cols-2 gap-2.5",children:[r.jsx("button",{type:"button",onClick:()=>g(!0),className:"btn-chunky min-h-12 bg-[var(--grass)] px-3 py-3 text-base text-white",children:"➕ 加一个词"}),r.jsx("button",{type:"button",onClick:()=>k(!0),className:"btn-chunky min-h-12 bg-[var(--grape)] px-3 py-3 text-base text-white",children:"\uD83D\uDCCB 批量导入"}),r.jsx("button",{type:"button",onClick:()=>{v(B.name),N(B.icon??"\uD83D\uDCD2"),b((O)=>!O),E(!1)},className:"btn-chunky min-h-12 bg-[var(--bg)] px-3 py-3 text-base",children:"✏️ 改名字"}),r.jsx("button",{type:"button",onClick:()=>{E((O)=>!O),b(!1)},className:"btn-chunky min-h-12 bg-[var(--soft-red)] px-3 py-3 text-base text-[var(--ink-red)]",children:"\uD83D\uDDD1️ 删除本子"})]}),d&&r.jsxs("form",{className:"mt-4 space-y-4 border-t-2 border-dashed border-[var(--border)] pt-4",onSubmit:(O)=>{if(O.preventDefault(),!h.trim()){Z("名字不能为空哦");return}Z(null),x.mutate()},children:[r.jsxs("div",{children:[r.jsx("label",{htmlFor:"rename-book",className:"font-bold",children:"新名字"}),r.jsx("input",{id:"rename-book",...Ut.updateCustomBook.name,value:h,onChange:(O)=>v(O.target.value),className:`${ia} mt-1.5 text-lg`})]}),r.jsx(Cc,{label:"封面图符",options:Sg,value:C,onChange:N}),r.jsx("button",{type:"submit",disabled:x.isPending,className:"btn-chunky min-h-12 w-full bg-[var(--accent)] py-3 text-lg text-white",children:x.isPending?"保存中…":"保存"})]}),T&&r.jsxs("div",{className:"animate-pop mt-4 rounded-3xl bg-[var(--soft-red-bg)] p-4",children:[r.jsxs("p",{className:"font-bold",children:["真的要删除《",B.name,"》吗？里面的 ",Ee.length," ","个词和学习记录都会一起不见哦。"]}),r.jsxs("div",{className:"mt-3 flex gap-2.5",children:[r.jsx("button",{type:"button",disabled:D.isPending,onClick:()=>D.mutate(),className:"btn-chunky min-h-12 flex-1 bg-[#e5484d] py-3 text-white",children:D.isPending?"删除中…":"确定删除"}),r.jsx("button",{type:"button",onClick:()=>E(!1),className:"btn-chunky min-h-12 flex-1 bg-[var(--border)] py-3",children:"先不啦"})]})]}),r.jsx("div",{className:"mt-3",children:r.jsx(so,{message:A})})]}),Ee.length===0?r.jsxs("div",{className:"card-chunky mt-4 p-6 text-center",children:[r.jsx("div",{className:"text-7xl","aria-hidden":!0,children:"\uD83D\uDCED"}),r.jsx("p",{className:"font-display mt-3 text-2xl",children:"这个单词本还是空的"}),r.jsx("p",{className:"mx-auto mt-1 max-w-sm font-semibold text-[var(--dim)]",children:"把课外阅读、考试或者老师布置的词加进来，每个词配一张图，和课本词一样听、说、读、拼，按记忆曲线复习。"}),r.jsxs("div",{className:"mx-auto mt-5 grid max-w-sm grid-cols-1 gap-2.5 min-[420px]:grid-cols-2",children:[r.jsx("button",{type:"button",onClick:()=>g(!0),className:"btn-chunky min-h-14 bg-[var(--grass)] py-4 text-lg text-white",children:"➕ 加第一个词"}),r.jsx("button",{type:"button",onClick:()=>k(!0),className:"btn-chunky min-h-14 bg-[var(--grape)] py-4 text-lg text-white",children:"\uD83D\uDCCB 粘贴导入"})]})]}):r.jsxs(r.Fragment,{children:[r.jsx("p",{className:"mt-4 text-sm font-semibold text-[var(--dim)]",children:"点开一个词可以听发音、跟读，也可以修改或删掉它。"}),r.jsx(Tc,{words:Ee,progressMap:e.progressMap,onSelect:o})]})]}):B.units.map((O,St)=>{let zc=e.allWords.filter((Oc)=>Oc.bookCode===B.code&&Oc.unit===O.unit),Ac=at[St%at.length];return r.jsxs("section",{"aria-label":`Module ${O.unit}`,className:"mt-6",children:[r.jsxs("div",{className:"flex items-center justify-between gap-3",children:[r.jsxs("h2",{className:"font-display text-xl",children:[r.jsxs("span",{className:"font-word mr-2 rounded-full px-3 py-0.5 text-base font-extrabold text-white",style:{background:Ac},children:["Module ",O.unit]}),zc.length," 个词"]}),r.jsx("button",{type:"button","aria-label":`练习 ${B.name} Module ${O.unit}`,onClick:()=>e.onUnitPractice(B.code,O.unit),className:"btn-chunky min-h-11 shrink-0 px-4 py-2 text-base text-white",style:{background:Ac},children:"\uD83C\uDFAE 练一练"})]}),r.jsx(Tc,{words:zc,progressMap:e.progressMap,onSelect:o})]},O.unit)})]}),s&&r.jsx(S0,{word:s,progress:e.progressMap.get(s.id),today:e.today,onClose:()=>o(null),onEdit:s.custom?()=>{p(s),o(null)}:void 0,onDelete:s.custom?()=>U.mutate(s.id):void 0,deleting:U.isPending}),f&&r.jsx(v0,{onClose:()=>y(!1),onCreated:(O)=>{y(!1),ue(O.id),e.onPickBook(O.id),c(`\uD83C\uDF89 《${O.name}》建好啦，现在往里面加单词吧！`)}}),m&&B.custom&&r.jsx(bg,{bookId:B.code,bookName:B.name,onClose:()=>g(!1),onSaved:(O)=>{g(!1),c(O)}}),z&&r.jsx(bg,{bookId:z.bookCode,bookName:z.bookName,initial:z,onClose:()=>p(null),onSaved:(O)=>{p(null),c(O)}}),w&&B.custom&&r.jsx(x0,{book:B,onClose:()=>k(!1),onSaved:(O)=>{k(!1),c(O)}})]})}function Tc(e){return r.jsx("div",{className:"mt-3 grid grid-cols-2 gap-3 min-[520px]:grid-cols-3 lg:grid-cols-4",children:e.words.map((t)=>{let a=e.progressMap.get(t.id);return r.jsxs("button",{type:"button","aria-label":`${t.w} ${t.m}`,onClick:()=>e.onSelect(t),className:"card-chunky flex min-h-40 flex-col items-center justify-center px-2 py-4 text-center transition-transform active:scale-95",children:[r.jsx("span",{className:"text-6xl leading-none","aria-hidden":!0,children:t.e}),r.jsx("span",{className:"font-word mt-2.5 break-words text-2xl font-extrabold leading-tight",children:t.w}),r.jsx("span",{className:"mt-0.5 text-base font-semibold text-[var(--dim)]",children:t.m}),e.showBook&&r.jsx("span",{className:"text-xs font-semibold text-[var(--dim)]",children:t.custom?t.bookName:`${t.bookName} U${t.unit}`}),r.jsx(kg,{box:a?.box,size:"text-sm"})]},t.id)})})}function S0(e){let{word:t,progress:a}=e,n=Ze(),[i,l]=M.useState("idle"),[s,o]=M.useState(!1),[u,c]=M.useState(!1),[f,y]=M.useState(!1),m=Xe({mutationFn:()=>ze.markKnown({wordId:t.id,today:e.today}),onSuccess:()=>{y(!0),c(!1),n.invalidateQueries({queryKey:["state"]})},onError:()=>{}});M.useEffect(()=>{gt(t.w)},[t]);async function g(){l("listening");let k=await vc();if(k&&wc(k,t.w))l("good");else l("retry")}let w=[t.p,t.pos?`${t.pos} ${t.m}`:t.m].filter(Boolean).join(" · ");return r.jsx("div",{className:"fixed inset-0 z-30 flex items-end justify-center bg-black/45 sm:items-center sm:p-4",role:"dialog","aria-modal":"true","aria-label":`${t.w} 单词卡`,onClick:e.onClose,children:r.jsxs("div",{className:"card-chunky animate-pop max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-b-none p-6 pb-safe text-center sm:rounded-b-[28px]",onClick:(k)=>k.stopPropagation(),children:[r.jsx("div",{className:"text-[6.5rem] leading-none","aria-hidden":!0,children:t.e}),r.jsx(Mc,{word:t.w,className:"mt-3"}),r.jsx("div",{className:"mt-2 text-2xl font-bold",children:w}),r.jsx("div",{className:"mt-1 font-semibold text-[var(--dim)]",children:t.custom?`${t.bookIcon??"\uD83D\uDCD2"} ${t.bookName}`:`${t.bookName} · Module ${t.unit}`}),r.jsxs("div",{className:"mt-3",children:[r.jsx(kg,{box:a?.box,size:"text-lg"}),a&&r.jsxs("span",{className:"ml-2 font-bold text-[var(--dim)]",children:[a.state==="known"?"⚔️ 已斩 · 抽查":vg[a.box]," · 下次复习"," ",a.dueDate<=e.today?"就是今天":a.dueDate.slice(5)]})]}),a&&r.jsxs("div",{className:"mt-4 grid grid-cols-3 gap-2 text-center","aria-label":`记忆状态：现在记得的概率约 ${Math.round(a.retrievability*100)}%，记忆强度约 ${Math.round(a.stability)} 天，${hg(a.difficulty)}`,children:[r.jsxs("div",{className:"rounded-3xl bg-[var(--soft-blue)] px-2 py-3",children:[r.jsxs("div",{className:"font-word text-2xl font-extrabold text-[var(--ink-blue)]",children:[Math.round(a.retrievability*100),"%"]}),r.jsx("div",{className:"text-xs font-bold text-[var(--dim)]",children:"现在记得概率"})]}),r.jsxs("div",{className:"rounded-3xl bg-[var(--soft-green)] px-2 py-3",children:[r.jsxs("div",{className:"font-word text-2xl font-extrabold text-[var(--ink-green)]",children:[Math.max(1,Math.round(a.stability)),"天"]}),r.jsx("div",{className:"text-xs font-bold text-[var(--dim)]",children:"记忆强度"})]}),r.jsxs("div",{className:"rounded-3xl bg-[var(--soft-amber)] px-2 py-3",children:[r.jsx("div",{className:"text-lg font-extrabold leading-8 text-[var(--ink-amber)]",children:hg(a.difficulty)}),r.jsxs("div",{className:"text-xs font-bold text-[var(--dim)]",children:["难度 ",a.difficulty.toFixed(1),"/10"]})]})]}),r.jsx(Ec,{word:t,className:"mt-4"}),r.jsxs("div",{className:"mt-5 flex gap-3",children:[r.jsx("button",{type:"button","aria-label":`听 ${t.w} 的发音`,onClick:()=>gt(t.w),className:"btn-chunky min-h-14 flex-1 bg-[var(--accent)] py-4 text-xl text-white",children:"\uD83D\uDD0A 听发音"}),r.jsx("button",{type:"button","aria-label":`跟读 ${t.w}`,onClick:g,disabled:i==="listening",className:"btn-chunky min-h-14 flex-1 bg-[var(--grass)] py-4 text-xl text-white",children:i==="listening"?"\uD83C\uDFA4 听你读…":"\uD83C\uDFA4 跟读"})]}),i==="good"&&r.jsx("p",{className:"animate-pop mt-3 text-lg font-extrabold text-[var(--ink-green)]",children:"\uD83C\uDF89 读得真棒！"}),i==="retry"&&r.jsx("p",{className:"mt-3 font-extrabold text-[var(--ink-coral)]",children:yc()?"没听清，再大声读一次试试！":"这个设备不支持语音识别，大声读出来就很棒啦！"}),f?r.jsx("p",{className:"animate-pop mt-5 rounded-3xl bg-[var(--soft-green)] px-4 py-3 font-extrabold text-[var(--ink-green)]",role:"status",children:"⚔️ 斩掉啦！7 天后小狐狸会抽查一次，确认你真的记住了。"}):a?.state!=="known"&&(a?.box??0)<5?u?r.jsxs("div",{className:"animate-pop mt-5 rounded-3xl bg-[var(--soft-yellow)] p-4",children:[r.jsxs("p",{className:"font-bold",children:["「",t.w,"」早就认识啦？斩掉它，今天的名额会补一个新词，7 天后抽查一次。"]}),r.jsxs("div",{className:"mt-3 flex gap-2.5",children:[r.jsx("button",{type:"button",disabled:m.isPending,onClick:()=>m.mutate(),className:"btn-chunky min-h-12 flex-1 bg-[var(--grass)] py-3 text-white",children:m.isPending?"斩词中…":"⚔️ 确定斩掉"}),r.jsx("button",{type:"button",onClick:()=>c(!1),className:"btn-chunky min-h-12 flex-1 bg-[var(--border)] py-3",children:"先不啦"})]})]}):r.jsx("button",{type:"button","aria-label":`斩掉 ${t.w}，这个词我早就会了`,onClick:()=>c(!0),className:"btn-chunky mt-4 min-h-12 w-full bg-[var(--soft-yellow)] py-3 text-base text-[var(--ink-amber)]",children:"⚔️ 这个词我早就会啦，斩掉它"}):null,(e.onEdit||e.onDelete)&&(s?r.jsxs("div",{className:"animate-pop mt-5 rounded-3xl bg-[var(--soft-red-bg)] p-4",children:[r.jsxs("p",{className:"font-bold",children:["把「",t.w,"」从单词本里删掉吗？学习记录也会一起删掉哦。"]}),r.jsxs("div",{className:"mt-3 flex gap-2.5",children:[r.jsx("button",{type:"button",disabled:e.deleting,onClick:e.onDelete,className:"btn-chunky min-h-12 flex-1 bg-[#e5484d] py-3 text-white",children:e.deleting?"删除中…":"确定删除"}),r.jsx("button",{type:"button",onClick:()=>o(!1),className:"btn-chunky min-h-12 flex-1 bg-[var(--border)] py-3",children:"先不啦"})]})]}):r.jsxs("div",{className:"mt-4 flex gap-3",children:[e.onEdit&&r.jsx("button",{type:"button",onClick:e.onEdit,className:"btn-chunky min-h-12 flex-1 bg-[var(--bg)] py-3 text-base",children:"✏️ 修改这个词"}),e.onDelete&&r.jsx("button",{type:"button",onClick:()=>o(!0),className:"btn-chunky min-h-12 flex-1 bg-[var(--soft-red)] py-3 text-base text-[var(--ink-red)]",children:"\uD83D\uDDD1️ 删除"})]})),r.jsx("button",{type:"button",onClick:e.onClose,className:"btn-chunky mt-4 min-h-12 w-full bg-[var(--border)] py-3.5 text-lg font-extrabold",children:"关闭"})]})})}function N0(e){let t=Ze(),[a,n]=M.useState(!1),[i,l]=M.useState(null),[s,o]=M.useState(!1),[u,c]=M.useState(!1),[f,y]=M.useState(null),m=Xe({mutationFn:()=>ze.resetProgress({}),onSuccess:()=>{n(!1),t.invalidateQueries({queryKey:["state"]})},onError:()=>{}}),g=e.data.progress.length,w=e.data.progress.filter((v)=>v.box>=5).length,k=e.data.progress.filter((v)=>v.dueDate===lo(e.today,1)).length,z=Array.from({length:7},(v,C)=>{let N=lo(e.today,C-6),T=e.data.activity.find((E)=>E.date===N);return{date:N,total:(T?.learned??0)+(T?.reviewed??0),stars:T?.stars??0}}),p=Math.max(1,...z.map((v)=>v.total)),d=[{label:"刚认识",hint:"1天内复习",test:(v)=>v<1},{label:"有点熟",hint:"1–3天",test:(v)=>v>=1&&v<3},{label:"熟悉",hint:"3–7天",test:(v)=>v>=3&&v<7},{label:"很熟",hint:"1–3周",test:(v)=>v>=7&&v<21},{label:"快掌握啦",hint:"3周–2个月",test:(v)=>v>=21&&v<60},{label:"牢牢记住",hint:"2个月以上",test:(v)=>v>=60}].map((v)=>({...v,count:e.data.progress.filter((C)=>v.test(C.stability)).length})),b=e.data.progress.map((v)=>({p:v,w:e.wordById.get(v.wordId)})).filter((v)=>Boolean(v.w)).slice(0,500),h=e.data.progress.filter((v)=>(v.wrong>=1||v.lapses>=1)&&v.box<=3).sort((v,C)=>C.wrong-v.wrong).slice(0,12).map((v)=>({p:v,w:e.wordById.get(v.wordId)})).filter((v)=>Boolean(v.w));return r.jsxs("div",{children:[r.jsx("h1",{className:"font-display text-3xl",children:"\uD83C\uDF31 我的成长"}),r.jsx("div",{className:"mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4",children:[{icon:"\uD83D\uDD25",value:`${e.streak} 天`,label:"连续学习"},{icon:"⭐",value:String(e.data.totalStars),label:"星星总数"},{icon:"\uD83D\uDCD6",value:String(g),label:"学过的词"},{icon:"\uD83C\uDFC6",value:String(w),label:"掌握的词"}].map((v)=>r.jsxs("div",{className:"card-chunky p-4 text-center",children:[r.jsx("div",{className:"text-3xl","aria-hidden":!0,children:v.icon}),r.jsx("div",{className:"font-word mt-1 text-2xl font-extrabold",children:v.value}),r.jsx("div",{className:"text-sm font-bold text-[var(--dim)]",children:v.label})]},v.label))}),r.jsxs("section",{"aria-label":"最近七天",className:"card-chunky mt-4 p-5",children:[r.jsx("h2",{className:"font-display text-xl",children:"\uD83D\uDCC5 最近 7 天"}),r.jsx("div",{className:"mt-4 flex items-end justify-between gap-2",children:z.map((v)=>r.jsxs("div",{className:"flex flex-1 flex-col items-center gap-1",children:[r.jsx("span",{className:"text-xs font-extrabold",children:v.total>0?v.total:""}),r.jsx("div",{className:"w-full max-w-10 rounded-t-2xl",style:{height:`${Math.max(8,v.total/p*96)}px`,background:v.date===e.today?"var(--coral)":"var(--accent)",opacity:v.total?1:0.25},role:"img","aria-label":`${v.date} 学了 ${v.total} 个词`}),r.jsx("span",{className:"text-xs font-bold text-[var(--dim)]",children:v.date===e.today?"今天":`${Number(v.date.slice(5,7))}/${Number(v.date.slice(8))}`})]},v.date))}),r.jsxs("p",{className:"mt-3 text-sm font-semibold text-[var(--dim)]",children:["明天有 ",k," 个词要复习，睡个好觉，明天见！"]})]}),r.jsxs("section",{"aria-label":"记忆强度分布",className:"card-chunky mt-4 p-5",children:[r.jsx("h2",{className:"font-display text-xl",children:"\uD83E\uDDE0 FSRS 记忆小仓库"}),r.jsx("p",{className:"mt-1 text-sm font-semibold text-[var(--dim)]",children:"每个词都有自己的「记忆强度」和「难度」。FSRS 算法会在你快要忘掉它（记得概率约 90%）的时候把它带回来复习：容易的词间隔越来越长，难记的词会勤快地出现。 只算第一次作答，猜对不算数哦。"}),r.jsx("div",{className:"mt-4 space-y-2",children:d.map((v,C)=>r.jsxs("div",{className:"flex items-center gap-2 sm:gap-3",children:[r.jsx("span",{className:"w-16 shrink-0 text-xs font-bold sm:w-20 sm:text-sm",children:v.label}),r.jsx("div",{className:"h-4 flex-1 overflow-hidden rounded-full bg-[var(--border)]",children:r.jsx("div",{className:"h-full rounded-full",style:{width:`${g?v.count/g*100:0}%`,background:at[C%at.length]}})}),r.jsxs("span",{className:"shrink-0 text-right text-xs font-bold text-[var(--dim)] sm:text-sm",children:[v.count," 个 · ",v.hint]})]},v.label))}),g===0&&r.jsx("p",{className:"mt-3 font-semibold text-[var(--dim)]",children:"还没有学过单词，去首页开始第一次大冒险吧！"})]}),r.jsxs("section",{"aria-label":"词汇星图",className:"card-chunky mt-4 overflow-hidden p-5",children:[r.jsx("h2",{className:"font-display text-xl",children:"\uD83C\uDF0C 我的词汇星图"}),r.jsx("p",{className:"mt-1 text-sm font-semibold text-[var(--dim)]",children:"每学会一个词，就点亮一颗星。星星越大、越亮，记得越牢；点一点听它发音。"}),b.length===0?r.jsx("p",{className:"mt-3 font-semibold text-[var(--dim)]",children:"星图还是一片夜空，去学第一个词，点亮第一颗星吧！"}):r.jsxs(r.Fragment,{children:[r.jsx("div",{className:"relative mt-4 h-64 overflow-hidden rounded-[1.6rem] sm:h-72",style:{background:"radial-gradient(circle at 20% 15%, rgba(167,139,250,0.35), transparent 55%), radial-gradient(circle at 85% 80%, rgba(91,140,255,0.3), transparent 55%), linear-gradient(160deg, #141b3d, #1e2752 60%, #101736)"},children:b.map(({p:v,w:C})=>{let N=2166136261;for(let B of C.id)N=Math.imul(N^B.charCodeAt(0),16777619)>>>0;N=Math.imul(N^N>>>13,1540483477)>>>0,N=(N^N>>>15)>>>0;let T=5+N%900/10,E=8+(N>>>10)%840/10,A=Math.min(22,7+Math.sqrt(v.stability)*2.2),Z=at[(C.unit-1+at.length)%at.length];return r.jsx("button",{type:"button","aria-label":`星星 ${C.w}，${C.m}，记忆强度约 ${Math.max(1,Math.round(v.stability))} 天`,onClick:()=>{y(C),gt(C.w)},className:"absolute flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-transform active:scale-125",style:{left:`${T}%`,top:`${E}%`,width:Math.max(28,A+12),height:Math.max(28,A+12),minHeight:28},children:r.jsx("span",{"aria-hidden":!0,className:"block rounded-full",style:{width:A,height:A,background:Z,opacity:0.35+v.retrievability*0.65,boxShadow:`0 0 ${A}px ${Z}`}})},C.id)})}),r.jsx("p",{className:"mt-3 min-h-8 text-center font-bold","aria-live":"polite",children:f?`${f.e} ${f.w} · ${f.m} \uD83D\uDD0A`:`已经点亮 ${b.length} 颗星啦，点一颗星听听它。`})]})]}),h.length>0&&r.jsxs("section",{"aria-label":"需要多练的词",className:"card-chunky mt-4 p-5",children:[r.jsx("h2",{className:"font-display text-xl",children:"\uD83D\uDCAA 多练几次就记住啦"}),r.jsx("div",{className:"mt-3 flex flex-wrap gap-2",children:h.map(({w:v})=>r.jsxs("button",{type:"button","aria-label":`听 ${v.w} 发音，意思是${v.m}`,onClick:()=>gt(v.w),className:"btn-chunky min-h-12 bg-[var(--soft-amber)] px-4 py-2.5 text-lg font-bold text-[var(--ink-amber)]",children:[v.e," ",r.jsx("span",{className:"font-word text-xl",children:v.w})," · ",v.m," \uD83D\uDD0A"]},v.id))}),r.jsx("button",{type:"button","aria-label":`专练这 ${h.length} 个容易忘的词`,onClick:()=>e.onPracticeWords(h.map((v)=>v.w)),className:"btn-chunky mt-4 min-h-12 w-full bg-[var(--coral)] py-3 text-base text-white sm:w-auto sm:px-8",children:"\uD83C\uDFAF 专练这些词"})]}),r.jsxs("section",{"aria-label":"家长设置",className:"card-chunky mt-4 p-5",children:[r.jsx("h2",{className:"font-display text-xl",children:"\uD83D\uDC68‍\uD83D\uDC69‍\uD83D\uDC67 家长设置"}),r.jsxs("div",{className:"mt-3 flex flex-col gap-3 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between",children:[r.jsxs("div",{children:[r.jsx("div",{className:"font-bold",children:"每日量"}),r.jsxs("div",{className:"text-sm font-semibold text-[var(--dim)]",children:["每天新学 ",e.dailyNew," 个 · 最多复习 ",e.dailyReview," 个，复习按记忆曲线自动安排。"]})]}),r.jsx("button",{type:"button","aria-label":`调整每日量，每天新学 ${e.dailyNew} 个，最多复习 ${e.dailyReview} 个`,onClick:()=>o(!0),className:"btn-chunky min-h-12 shrink-0 bg-[var(--accent)] px-5 py-3 text-base text-white",children:"⚙️ 调整每日量"})]}),s&&r.jsx(Ng,{dailyNew:e.dailyNew,dailyReview:e.dailyReview,learnedToday:e.learnedToday,onClose:()=>o(!1),onSave:(v,C)=>{e.onDailyAmount(v,C),o(!1)}}),r.jsxs("div",{className:"mt-5 flex flex-col gap-3 border-t-2 border-dashed border-[var(--border)] pt-4 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between",children:[r.jsxs("div",{children:[r.jsx("div",{className:"font-bold",children:"界面皮肤"}),r.jsxs("div",{className:"text-sm font-semibold text-[var(--dim)]",children:["现在是",ni.find((v)=>v.code===e.theme)?.icon," ",ni.find((v)=>v.code===e.theme)?.name,"，共 ",ni.length," 套主题随便换。"]})]}),r.jsx("button",{type:"button","aria-label":"换皮肤",onClick:()=>c(!0),className:"btn-chunky min-h-12 shrink-0 bg-[var(--grape)] px-5 py-3 text-base text-white",children:"\uD83C\uDFA8 换皮肤"})]}),u&&r.jsx(wg,{theme:e.theme,onPick:(v)=>e.onTheme(v),onClose:()=>c(!1)}),r.jsxs("div",{className:"mt-5 flex flex-col gap-3 border-t-2 border-dashed border-[var(--border)] pt-4 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between",children:[r.jsxs("div",{children:[r.jsx("div",{className:"font-bold",children:"拼写方式"}),r.jsx("div",{className:"text-sm font-semibold text-[var(--dim)]",children:"点选字母适合小手；键盘打字像 Qwerty Learner 一样，敲错一个字母整词重来，练手指记忆。"})]}),r.jsx("div",{className:"flex shrink-0 gap-2",role:"group","aria-label":"拼写方式",children:[{mode:"tap",label:"\uD83D\uDC46 点选字母"},{mode:"type",label:"⌨️ 键盘打字"}].map((v)=>r.jsx("button",{type:"button","aria-pressed":e.spellMode===v.mode,onClick:()=>e.onSpellMode(v.mode),className:`btn-chunky min-h-12 px-4 py-3 text-base ${e.spellMode===v.mode?"bg-[var(--accent)] text-white":"bg-[var(--bg)]"}`,children:v.label},v.mode))})]}),r.jsxs("div",{className:"mt-5 border-t-2 border-dashed border-[var(--border)] pt-4",children:[r.jsx("div",{className:"font-bold",children:"进度备份"}),r.jsx("div",{className:"text-sm font-semibold text-[var(--dim)]",children:"学习进度保存在这台设备的浏览器里。换手机或清缓存前，先导出一份备份，新设备上导入就能接着学。"}),r.jsxs("div",{className:"mt-3 flex flex-wrap gap-2",children:[r.jsx("button",{type:"button",className:"btn-chunky min-h-12 bg-[var(--accent)] px-5 py-3 text-base text-white",onClick:()=>{let v=new Blob([ze.exportData()],{type:"application/json"}),C=URL.createObjectURL(v),N=document.createElement("a");N.href=C,N.download=`英语背单词-进度备份-${e.today}.json`,N.click(),window.setTimeout(()=>URL.revokeObjectURL(C),4000),l("✅ 备份文件已导出，收好它哦")},children:"⬇️ 导出进度"}),r.jsxs("label",{className:"btn-chunky inline-flex min-h-12 cursor-pointer items-center bg-[var(--bg)] px-5 py-3 text-base",children:["⬆️ 导入进度",r.jsx("input",{type:"file",accept:"application/json,.json",className:"hidden",onChange:async(v)=>{let C=v.target.files?.[0];if(v.target.value="",!C)return;try{let N=ze.importData(await C.text());t.invalidateQueries({queryKey:["state"]}),l(`✅ 导入成功：${N.words} 个词的学习记录、${N.books} 个自定义单词本`)}catch(N){l(N instanceof Error?`⚠️ ${N.message}`:"⚠️ 导入失败，再试一次吧")}}})]})]}),i&&r.jsx("p",{role:"status",className:"mt-2 font-bold",children:i})]}),r.jsx("div",{className:"mt-5 border-t-2 border-dashed border-[var(--border)] pt-4",children:!a?r.jsx("button",{type:"button",onClick:()=>n(!0),className:"font-bold text-[var(--ink-coral)]",children:"清空全部学习记录…"}):r.jsxs("div",{className:"flex flex-wrap items-center gap-3",children:[r.jsx("span",{className:"font-bold",children:"真的要清空吗？星星和进度都会不见哦。"}),r.jsx("button",{type:"button",onClick:()=>m.mutate(),disabled:m.isPending,className:"btn-chunky bg-[#e5484d] px-4 py-2 text-white",children:"确定清空"}),r.jsx("button",{type:"button",onClick:()=>n(!1),className:"btn-chunky bg-[var(--border)] px-4 py-2",children:"先不啦"})]})})]})]})}function T0(e){return/^[a-zA-Z]+$/.test(e.w)&&e.w.length>=3&&e.w.length<=12}function M0(e){let t=e.newWords.map((o)=>({kind:"intro",word:o})),a=nn([...e.reviewWords,...e.newWords]),n=["listen-pic","pic-word","word-meaning","spell"],i=[];a.forEach((o,u)=>{let c=n[u%n.length],f=n[(u+2)%n.length];for(let y of[c,f]){let m=y==="spell"&&!T0(o)?"word-meaning":y;i.push({kind:m,word:o})}});let l=Math.ceil(i.length/2),s=[];for(let o=0;o<l;o++){let u=i[o],c=i[o+l];if(u)s.push(u);if(c)s.push(c)}return[...t,...s]}function E0(e,t,a){let n=a.filter((c)=>c.bookCode===e.bookCode&&c.unit===e.unit&&c.id!==e.id),i=a.filter((c)=>c.bookCode===e.bookCode&&c.id!==e.id),l=[],s=new Set([e.e]),o=new Set([e.m]),u=new Set([e.w.toLowerCase()]);for(let c of[nn(n),nn(i),nn(a)]){for(let f of c){if(l.length>=t)break;if(s.has(f.e)||o.has(f.m)||u.has(f.w.toLowerCase()))continue;l.push(f),s.add(f.e),o.add(f.m),u.add(f.w.toLowerCase())}if(l.length>=t)break}return l}var yg=["太棒啦！","答对啦！","你真厉害！","就是它！","好样的！"];function C0(e){let[t,a]=M.useState(()=>M0(e.plan)),[n,i]=M.useState(0),[l,s]=M.useState("idle"),[o,u]=M.useState(null),[c,f]=M.useState(0),[y,m]=M.useState({right:0,total:0}),[g,w]=M.useState("idle"),[k,z]=M.useState({right:0,wrong:0}),[p,d]=M.useState(!1),b=M.useRef(new Map),h=t[n],v=!h,C=Xe({mutationFn:(x)=>ze.gradeWord(x),onError:()=>{}});M.useEffect(()=>{let x=new Map;for(let D of t){if(D.kind==="intro")continue;let U=x.get(D.word.id)??{mistakes:0,left:0,graded:!1,typingPerfect:!1};U.left++,x.set(D.word.id,U)}b.current=x},[]),M.useEffect(()=>{if(s("idle"),u(null),w("idle"),d(!1),h&&(h.kind==="intro"||h.kind==="listen-pic"||h.kind==="spell")){let x=window.setTimeout(()=>gt(h.word.w),350);return()=>window.clearTimeout(x)}},[n,h]);let N=M.useMemo(()=>{if(!h||h.kind==="intro"||h.kind==="spell")return[];return nn([h.word,...E0(h.word,3,e.allWords)])},[h,n]);function T(x){let D=b.current.get(x.id);if(!D||D.left>0||D.graded)return;D.graded=!0;let U=!e.progressMap.has(x.id),ue=D.mistakes>=2?"again":D.mistakes===1?"hard":!U&&D.typingPerfect?"easy":"good",O=D.mistakes>=2?1:D.mistakes===1?2:3;f((St)=>St+O),C.mutate({wordId:x.id,result:ue,today:e.today,isNew:!e.progressMap.has(x.id),stars:O})}function E(x,D){if(!h||l!=="idle")return;let U=b.current.get(h.word.id);if(U){if(U.left--,!h.retry&&(!x||D?.flawed))U.mistakes++;if(D?.typingPerfect&&!h.retry)U.typingPerfect=!0}if(!h.retry)m((ue)=>({right:ue.right+(x&&!D?.flawed?1:0),total:ue.total+1}));if(s(x?"correct":"wrong"),x)gt(h.word.w),window.setTimeout(()=>{T(h.word),i((ue)=>ue+1)},1100);else if(!h.retry){if(U)U.left++;a((ue)=>[...ue,{...h,retry:!0}])}}function A(){if(h)T(h.word);i((x)=>x+1)}let Z=Xe({mutationFn:(x)=>ze.markKnown({wordId:x,today:e.today}),onError:()=>{}});function B(x){if(p)return;d(!0),Z.mutate(x.id),f((D)=>D+2),b.current.delete(x.id),a((D)=>D.filter((U,ue)=>ue<=n||U.word.id!==x.id)),i((D)=>D+1)}async function Ee(x){w("listening");let D=await vc();w(D&&wc(D,x.w)?"good":"retry")}if(v){let x=e.plan.newWords.length+e.plan.reviewWords.length,D=y.total?Math.round(y.right/y.total*100):100;return r.jsxs("div",{className:"theme-shell relative min-h-screen overflow-hidden","data-theme":e.theme,children:[r.jsx("div",{"aria-hidden":!0,className:"pointer-events-none fixed inset-x-0 top-0 z-40",style:{height:"env(safe-area-inset-top, 0px)",background:"var(--bg)"}}),r.jsx(D0,{}),r.jsxs("main",{className:"relative mx-auto w-full max-w-xl px-4 pb-16 pt-10 text-center",children:[r.jsx("img",{src:xc,alt:"小狐狸为你庆祝",className:"animate-pop mx-auto h-52 w-44 rounded-[2rem] object-cover"}),r.jsx("h1",{className:"font-display mt-5 text-4xl",children:"闯关成功！\uD83C\uDF89"}),r.jsx("div",{className:"mt-3 flex justify-center gap-1 text-4xl","aria-label":`获得 ${c} 颗星星`,children:[0,1,2].map((U)=>r.jsx("span",{className:"animate-star",style:{animationDelay:`${U*0.18}s`,opacity:c>U*2?1:0.25},"aria-hidden":!0,children:"⭐"},U))}),r.jsxs("div",{className:"card-chunky mt-6 grid grid-cols-3 gap-2 p-5",children:[r.jsxs("div",{children:[r.jsx("div",{className:"font-word text-3xl font-extrabold",children:x}),r.jsx("div",{className:"text-sm font-bold text-[var(--dim)]",children:"个单词"})]}),r.jsxs("div",{children:[r.jsxs("div",{className:"font-word text-3xl font-extrabold",children:["+",c]}),r.jsx("div",{className:"text-sm font-bold text-[var(--dim)]",children:"颗星星"})]}),r.jsxs("div",{children:[r.jsxs("div",{className:"font-word text-3xl font-extrabold",children:[D,"%"]}),r.jsx("div",{className:"text-sm font-bold text-[var(--dim)]",children:"首次答对率"})]})]}),k.right+k.wrong>0&&r.jsxs("p",{className:"mt-4 font-bold",children:["⌨️ 键盘准确率"," ",Math.round(k.right/(k.right+k.wrong)*100),"%",r.jsxs("span",{className:"text-[var(--dim)]",children:["（敲对 ",k.right," 个字母",k.wrong>0?`，敲错 ${k.wrong} 次`:"，一次都没敲错","）"]})]}),r.jsxs("p",{className:"mt-4 font-semibold text-[var(--dim)]",children:[e.plan.newWords.length>0&&`新学了 ${e.plan.newWords.length} 个词，FSRS 已经给每个词排好了下次见面的日子。`,e.plan.newWords.length===0&&"复习完成，记得越来越牢啦！"]}),r.jsx("button",{type:"button",onClick:e.onExit,className:"btn-chunky mt-6 min-h-14 w-full bg-[var(--coral)] py-4 text-xl text-white",children:"\uD83C\uDFE0 回到首页"})]})]})}let L=h.word,kt=Math.round(n/Math.max(1,t.length)*100);return r.jsxs("div",{className:"theme-shell min-h-screen","data-theme":e.theme,children:[r.jsx("div",{"aria-hidden":!0,className:"pointer-events-none fixed inset-x-0 top-0 z-40",style:{height:"env(safe-area-inset-top, 0px)",background:"var(--bg)"}}),r.jsxs("main",{className:"mx-auto flex min-h-[100dvh] w-full max-w-xl flex-col px-4 pb-safe pt-4",children:[r.jsxs("div",{className:"flex items-center gap-3",children:[r.jsx("button",{type:"button","aria-label":"退出学习",onClick:e.onExit,className:"btn-chunky flex h-11 w-11 shrink-0 items-center justify-center bg-[var(--surface)] text-xl",children:"✖️"}),r.jsx("div",{className:"h-4 flex-1 overflow-hidden rounded-full bg-[var(--border)]",role:"progressbar","aria-valuenow":kt,"aria-valuemin":0,"aria-valuemax":100,"aria-label":"学习进度",children:r.jsx("div",{className:"h-full rounded-full transition-all duration-500",style:{width:`${kt}%`,background:"var(--grass)"}})}),r.jsxs("span",{className:"shrink-0 font-extrabold","aria-label":`已获得 ${c} 颗星星`,children:["⭐ ",c]})]}),r.jsxs("div",{className:"animate-pop flex flex-1 flex-col",children:[h.kind==="intro"&&r.jsxs("section",{"aria-label":`新单词 ${L.w}`,className:"flex flex-1 flex-col items-center py-5 text-center",children:[r.jsx("span",{className:"rounded-full bg-[var(--soft-coral)] px-4 py-1.5 text-lg font-extrabold text-[var(--ink-coral)]",children:"✨ 新单词来啦"}),r.jsx("div",{className:"card-chunky mt-4 flex aspect-square w-full max-w-48 items-center justify-center rounded-[2.5rem] bg-[var(--soft-blue)] sm:max-w-56",children:r.jsx("span",{className:"animate-floaty text-[6.5rem] leading-none sm:text-[8rem]","aria-hidden":!0,children:L.e})}),r.jsx(Mc,{word:L.w,className:"mt-4"}),r.jsxs("div",{className:"mt-2 text-2xl font-bold",children:[L.p?r.jsxs("span",{className:"text-[var(--dim)]",children:[L.p," · "]}):null,L.m]}),r.jsx("div",{className:"font-word mt-3 flex flex-wrap justify-center gap-1.5","aria-hidden":!0,children:L.w.split("").map((x,D)=>r.jsx("span",{className:"flex h-11 w-9 items-center justify-center rounded-xl bg-[var(--surface)] text-2xl font-extrabold shadow",style:{color:at[D%at.length]},children:x===" "?"·":x},D))}),r.jsx(Ec,{word:L,className:"mt-4 max-w-md"}),r.jsxs("div",{className:"mt-auto flex w-full gap-3 pt-6",children:[r.jsx("button",{type:"button","aria-label":`听 ${L.w} 的发音`,onClick:()=>gt(L.w),className:"btn-chunky min-h-14 flex-1 bg-[var(--accent)] py-4 text-xl text-white",children:"\uD83D\uDD0A 听一听"}),r.jsx("button",{type:"button","aria-label":`跟读 ${L.w}`,onClick:()=>Ee(L),disabled:g==="listening",className:"btn-chunky min-h-14 flex-1 bg-[var(--grass)] py-4 text-xl text-white",children:g==="listening"?"\uD83C\uDFA4 听你读…":"\uD83C\uDFA4 跟我读"})]}),g==="good"&&r.jsx("p",{className:"animate-pop mt-3 text-lg font-extrabold text-[var(--ink-green)]",children:"\uD83C\uDF89 读得真标准！"}),g==="retry"&&r.jsx("p",{className:"mt-3 font-extrabold text-[var(--ink-coral)]",children:yc()?"没听清，再大声读一次吧！":"大声读出来，你就记住它啦！"}),r.jsx("button",{type:"button",onClick:()=>i((x)=>x+1),className:"btn-chunky mt-4 min-h-14 w-full bg-[var(--coral)] py-4 text-xl text-white",children:"我记住啦，下一题 →"}),r.jsx("button",{type:"button","aria-label":`斩掉 ${L.w}，这个词我早就会了，7 天后抽查`,disabled:p,onClick:()=>B(L),className:"btn-chunky mt-3 min-h-12 w-full bg-[var(--soft-yellow)] py-3 text-base text-[var(--ink-amber)]",children:"⚔️ 这个词我早就会啦，斩掉它（7天后抽查）"})]}),h.kind!=="intro"&&r.jsxs("section",{"aria-label":h.kind==="listen-pic"?"听声音，选图片":h.kind==="pic-word"?"看图片，选单词":h.kind==="word-meaning"?"看单词，选意思":"拼一拼这个单词",className:"flex flex-1 flex-col py-6",children:[r.jsxs("h2",{className:"font-display text-center text-[1.65rem] leading-tight sm:text-3xl",children:[h.kind==="listen-pic"&&"\uD83D\uDC42 听一听，是哪张图？",h.kind==="pic-word"&&"\uD83D\uDC40 看图选单词",h.kind==="word-meaning"&&"\uD83E\uDD14 这个词是什么意思？",h.kind==="spell"&&"\uD83D\uDD24 拼一拼这个单词",h.retry&&r.jsx("span",{className:"ml-2 text-base text-[var(--ink-coral)]",children:"再试一次"})]}),h.kind==="listen-pic"&&r.jsx("button",{type:"button","aria-label":"再听一次发音",onClick:()=>gt(L.w),className:"btn-chunky animate-wiggle mx-auto mt-5 flex h-28 w-28 items-center justify-center rounded-full bg-[var(--accent)] text-6xl text-white",children:"\uD83D\uDD0A"}),h.kind==="pic-word"&&r.jsxs("div",{className:"card-chunky mx-auto mt-5 flex aspect-square w-full max-w-60 flex-col items-center justify-center rounded-[2.5rem] bg-[var(--soft-yellow)]",children:[r.jsx("span",{className:"text-[7.5rem] leading-none","aria-hidden":!0,children:L.e}),r.jsx("span",{className:"mt-1 text-xl font-extrabold text-[var(--dim)]",children:L.m})]}),h.kind==="word-meaning"&&r.jsxs("div",{className:"mt-5 text-center",children:[r.jsx("span",{className:"text-7xl leading-none","aria-hidden":!0,children:L.e}),r.jsx(Mc,{word:L.w,className:"mt-2"}),r.jsx("button",{type:"button","aria-label":`听 ${L.w} 的发音`,onClick:()=>gt(L.w),className:"btn-chunky mt-4 min-h-12 bg-[var(--accent)] px-6 py-3 text-lg text-white",children:"\uD83D\uDD0A 听发音"})]}),h.kind==="spell"?r.jsx(z0,{word:L,feedback:l,mode:e.spellMode,onMode:e.onSpellMode,onTypingKey:(x)=>z((D)=>({right:D.right+(x?1:0),wrong:D.wrong+(x?0:1)})),onAnswer:E},`${n}-${L.id}`):r.jsx("div",{className:`mt-6 grid gap-3 ${h.kind==="listen-pic"?"grid-cols-2":"grid-cols-1 sm:grid-cols-2"}`,children:N.map((x)=>{let D=o===x.id,U=x.id===L.id,ue="bg-[var(--surface)]";if(l!=="idle"&&U)ue="bg-[var(--soft-green)] border-[#4cc96f]";else if(l==="wrong"&&D)ue="bg-[var(--soft-red)] border-[#e5484d] animate-shake";return r.jsxs("button",{type:"button",disabled:l!=="idle","aria-label":h.kind==="listen-pic"?`图片选项 ${x.m}`:h.kind==="pic-word"?`单词选项 ${x.w}`:`意思选项 ${x.m}`,onClick:()=>{u(x.id),E(U)},className:`card-chunky flex min-h-[4.75rem] items-center justify-center gap-2 px-4 py-5 font-extrabold transition-transform active:scale-95 ${ue}`,children:[h.kind==="listen-pic"&&r.jsx("span",{className:"text-7xl leading-none","aria-hidden":!0,children:x.e}),h.kind==="pic-word"&&r.jsx("span",{className:"font-word break-words text-center text-3xl leading-tight sm:text-4xl",children:x.w}),h.kind==="word-meaning"&&r.jsxs(r.Fragment,{children:[r.jsx("span",{className:"text-4xl leading-none","aria-hidden":!0,children:x.e}),r.jsx("span",{className:"text-2xl",children:x.m})]}),l!=="idle"&&U&&r.jsx("span",{"aria-hidden":!0,children:"✅"}),l==="wrong"&&D&&!U&&r.jsx("span",{"aria-hidden":!0,children:"❌"})]},x.id)})}),r.jsxs("div",{className:"mt-auto pt-6","aria-live":"polite",children:[l==="correct"&&r.jsxs("p",{className:"animate-pop text-center text-2xl font-extrabold text-[var(--ink-green)]",children:["\uD83C\uDF89 ",yg[n%yg.length]]}),l==="wrong"&&r.jsxs("div",{className:"animate-pop card-chunky border-[var(--soft-red)] bg-[var(--soft-red-bg)] p-4 text-center",children:[r.jsxs("p",{className:"font-extrabold",children:["差一点点！正确答案是"," ",r.jsxs("span",{className:"font-word text-3xl",children:[L.e," ",L.w]})," ","· ",L.m]}),r.jsx(Ec,{word:L,className:"mt-3"}),r.jsx("button",{type:"button",onClick:A,className:"btn-chunky mt-3 min-h-14 w-full bg-[var(--coral)] px-8 py-4 text-xl text-white sm:w-auto",children:"记住啦，继续 →"})]})]})]})]},n)]})]})}function z0(e){return r.jsxs("div",{className:"mt-5",children:[r.jsxs("div",{className:"text-center",children:[r.jsx("span",{className:"text-7xl leading-none","aria-hidden":!0,children:e.word.e}),r.jsxs("div",{className:"mt-2 text-2xl font-extrabold",children:[e.word.m," ",e.word.p&&r.jsx("span",{className:"text-[var(--dim)]",children:e.word.p})]}),r.jsxs("div",{className:"mt-3 flex flex-wrap items-center justify-center gap-2",children:[r.jsx("button",{type:"button","aria-label":"再听一次发音",onClick:()=>gt(e.word.w),className:"btn-chunky min-h-12 bg-[var(--accent)] px-6 py-3 text-lg text-white",children:"\uD83D\uDD0A 听发音"}),r.jsx("div",{className:"flex rounded-full bg-[var(--border)] p-1",role:"group","aria-label":"拼写方式",children:[{mode:"tap",label:"\uD83D\uDC46 点选"},{mode:"type",label:"⌨️ 打字"}].map((t)=>r.jsx("button",{type:"button","aria-pressed":e.mode===t.mode,"aria-label":t.mode==="tap"?"点选字母拼写":"键盘打字拼写，敲错整词重来",onClick:()=>e.onMode(t.mode),className:`btn-chunky min-h-11 px-4 py-2 text-base ${e.mode===t.mode?"bg-[var(--surface)]":"bg-transparent shadow-none"}`,children:t.label},t.mode))})]})]}),e.mode==="tap"?r.jsx(A0,{word:e.word,feedback:e.feedback,onAnswer:e.onAnswer},"tap"):r.jsx(O0,{word:e.word,feedback:e.feedback,onTypingKey:e.onTypingKey,onAnswer:e.onAnswer},"type")]})}function A0(e){let t=M.useMemo(()=>nn(e.word.w.toLowerCase().split("").map((o,u)=>({id:u,ch:o}))),[e.word]),[a,n]=M.useState([]),i=e.word.w.toLowerCase(),l=a.map((o)=>t.find((u)=>u.id===o)?.ch??"").join("");function s(o){if(e.feedback!=="idle"||a.includes(o))return;let u=[...a,o];if(n(u),u.length===i.length){let c=u.map((f)=>t.find((y)=>y.id===f)?.ch??"").join("");e.onAnswer(c===i)}}return r.jsxs("div",{children:[r.jsx("div",{className:"mt-5 flex flex-wrap justify-center gap-1.5","aria-label":`已拼 ${l||"空"}`,children:i.split("").map((o,u)=>{let c=l[u];return r.jsx("button",{type:"button","aria-label":c?`第 ${u+1} 个字母 ${c}，点一下拿掉`:`第 ${u+1} 个空格`,onClick:()=>{if(e.feedback==="idle")n(a.slice(0,u))},className:`font-word flex h-16 w-12 items-center justify-center rounded-2xl border-[3px] text-4xl font-extrabold ${c?e.feedback==="correct"?"border-[#4cc96f] bg-[var(--soft-green)]":e.feedback==="wrong"?"border-[#e5484d] bg-[var(--soft-red)]":"border-[var(--accent)] bg-[var(--surface)]":"border-dashed border-[var(--border)] bg-transparent"}`,children:c??""},u)})}),r.jsx("div",{className:"mt-5 flex flex-wrap justify-center gap-2",children:t.map((o)=>{let u=a.includes(o.id);return r.jsx("button",{type:"button",disabled:u||e.feedback!=="idle","aria-label":`字母 ${o.ch}`,onClick:()=>s(o.id),className:`font-word btn-chunky flex h-16 w-14 items-center justify-center text-4xl ${u?"bg-[var(--border)] text-transparent":"bg-[var(--sunny)] text-[var(--on-sunny)]"}`,children:o.ch},o.id)})}),a.length>0&&e.feedback==="idle"&&r.jsx("div",{className:"mt-4 text-center",children:r.jsx("button",{type:"button",onClick:()=>n([]),className:"font-bold text-[var(--dim)] underline",children:"重新拼"})})]})}var io=3;function O0(e){let t=e.word.w.toLowerCase(),[a,n]=M.useState(""),[i,l]=M.useState(0),[s,o]=M.useState(!1),[u,c]=M.useState(!1),f=i>=io,y=u&&f,[m,g]=M.useState(null),[w,k]=M.useState(0),[z,p]=M.useState(null),d=M.useRef(null),b=M.useRef(null),h=e.feedback!=="idle";M.useEffect(()=>{d.current?.focus({preventScroll:!0})},[]);function v(T,E,A){if(b.current)p(Math.max(1,Math.round((Date.now()-b.current)/1000)));n(T),e.onAnswer(!0,{flawed:E>0||A,typingPerfect:E===0&&!A})}function C(T){if(h)return;let E=T.toLowerCase().replace(/[^a-z]/g,"");if(E.length<a.length){if(t.startsWith(E))n(E);return}if(b.current===null)b.current=Date.now();let A=a,Z=i;for(let B of E.slice(a.length))if(B===t[A.length]){if(A+=B,e.onTypingKey(!0),A.length===t.length){v(A,Z,s);return}}else{if(e.onTypingKey(!1),Z+=1,l(Z),i<io&&Z>=io)c(!0);g(B),k((Ee)=>Ee+1),window.setTimeout(()=>g(null),900),n("");return}n(A)}function N(){if(h||a.length>=t.length)return;if(b.current===null)b.current=Date.now();let T=a+(t[a.length]??"");if(o(!0),T.length===t.length)v(T,i,!0);else n(T);d.current?.focus({preventScroll:!0})}return r.jsxs("div",{children:[r.jsxs("div",{className:"mt-4 flex flex-wrap items-center justify-center gap-2",children:[f?r.jsx("div",{className:"animate-pop flex rounded-full bg-[var(--border)] p-1",role:"group","aria-label":"打字模式",children:[{show:!0,label:"\uD83D\uDC40 跟打"},{show:!1,label:"\uD83D\uDE48 默写"}].map((T)=>r.jsx("button",{type:"button","aria-pressed":y===T.show,"aria-label":T.show?"跟打：看着单词打字":"默写：藏起单词，只听发音打字",onClick:()=>{c(T.show),d.current?.focus({preventScroll:!0})},className:`btn-chunky min-h-11 px-4 py-2 text-base ${y===T.show?"bg-[var(--surface)]":"bg-transparent shadow-none"}`,children:T.label},T.label))}):r.jsx("span",{className:"flex min-h-11 items-center rounded-full bg-[var(--border)] px-4 py-2 text-base font-extrabold",children:"\uD83D\uDE48 默写"}),r.jsx("button",{type:"button","aria-label":"提示下一个字母",disabled:h,onClick:N,className:"btn-chunky min-h-11 bg-[var(--soft-yellow)] px-4 py-2 text-base text-[var(--ink-amber)]",children:"\uD83D\uDCA1 提示"})]}),r.jsxs("label",{className:`relative mt-5 block cursor-text ${m?"animate-shake":""}`,"aria-label":`打字拼写 ${e.word.m}，已敲对 ${a.length} 个字母，一共 ${t.length} 个`,children:[r.jsx("span",{className:"flex flex-wrap justify-center gap-1.5","aria-hidden":!0,children:t.split("").map((T,E)=>{let A=a[E],Z=E===a.length&&!h;return r.jsxs("span",{className:`font-word relative flex h-16 w-12 items-center justify-center rounded-2xl border-[3px] text-4xl font-extrabold ${A?h?"border-[#4cc96f] bg-[var(--soft-green)] text-[var(--ink-green)]":"border-[var(--grass)] bg-[var(--soft-green)] text-[var(--ink-green)]":Z?"border-[var(--accent)] bg-[var(--surface)]":"border-dashed border-[var(--border)] bg-transparent"}`,children:[A??(y?r.jsx("span",{className:"opacity-30",children:T}):""),Z&&r.jsx("span",{className:"animate-caret absolute bottom-1.5 h-1 w-6 rounded-full bg-[var(--accent)]"})]},E)})}),r.jsx("input",{ref:d,"aria-label":"在这里用键盘打字拼写单词",value:a,disabled:h,onChange:(T)=>C(T.target.value),autoCapitalize:"none",autoComplete:"off",autoCorrect:"off",spellCheck:!1,enterKeyHint:"done",className:"absolute inset-0 h-full w-full cursor-text bg-transparent text-base text-transparent caret-transparent outline-none selection:bg-transparent"})]},w),r.jsx("p",{className:"mt-4 min-h-7 text-center font-bold","aria-live":"polite",children:h?r.jsxs("span",{className:"text-[var(--ink-green)]",children:["⌨️ 敲完啦",z?`，用了 ${z} 秒`:"",i===0&&!s?"，一个字母都没敲错！":`，敲错 ${i} 次${s?"，用了提示":""}，下次会更顺！`]}):m?r.jsx("span",{className:"text-[var(--ink-red)]",children:i===io?"敲错 3 次啦，跟打打开了，照着浅色字母敲吧！":`哎呀敲成了「${m}」，整词重来，手指会记住正确顺序的！`}):r.jsxs("span",{className:"text-[var(--dim)]",children:[y?"跟打中，照着浅色字母逐个敲":"点上面的格子，用键盘逐个敲字母"," ","· 已敲对 ",a.length,"/",t.length,i>0?` · 敲错 ${i} 次`:""]})})]})}function D0(){let e=M.useMemo(()=>Array.from({length:40},(t,a)=>({id:a,left:Math.random()*100,delay:Math.random()*1.2,duration:2.6+Math.random()*2,color:at[a%at.length],size:8+Math.random()*8,round:a%3===0})),[]);return r.jsx("div",{className:"pointer-events-none absolute inset-0 overflow-hidden","aria-hidden":!0,children:e.map((t)=>r.jsx("span",{className:"confetti-piece absolute top-0",style:{left:`${t.left}%`,width:t.size,height:t.round?t.size:t.size*0.5,background:t.color,borderRadius:t.round?"50%":"2px",animationDelay:`${t.delay}s`,animationDuration:`${t.duration}s`}},t.id))})}var oo=Ae(Ua()),R0=new vo({defaultOptions:{queries:{retry:!1,refetchOnWindowFocus:!1},mutations:{retry:!1}}}),Eg=document.getElementById("root");if(!Eg)throw Error("missing root element");Mg.createRoot(Eg).render(oo.jsx(Tg.StrictMode,{children:oo.jsx(Co,{client:R0,children:oo.jsx(xg,{})})}));})();
 </script>
-<!-- follow-read-fix: local recording playback + speech recognition fallback -->
+<!-- follow-read-auto: 听标准音 -> 自动录音(临时Blob) -> 静音自动停 -> 直接比对 -->
 <style>
 .fr-overlay{position:fixed;inset:0;z-index:9999;background:rgba(20,26,43,.5);display:flex;align-items:flex-end;justify-content:center}
-.fr-sheet{background:var(--surface,#fff);color:var(--text,#22304a);width:100%;max-width:480px;max-height:94dvh;overflow-y:auto;border:3px solid var(--border,#f0e2c8);border-bottom:none;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;box-shadow:0 -8px 32px rgba(0,0,0,.25);animation:fr-pop .3s cubic-bezier(.34,1.56,.64,1) both;font-family:inherit}
+.fr-sheet{background:var(--surface,#fff);color:var(--text,#22304a);width:100%;max-width:480px;max-height:94dvh;overflow-y:auto;border:3px solid var(--border,#f0e2c8);border-bottom:none;border-radius:28px 28px 0 0;padding:20px 20px max(24px,env(safe-area-inset-bottom,0px));animation:fr-pop .28s cubic-bezier(.34,1.56,.64,1) both}
 @keyframes fr-pop{from{transform:translateY(36px);opacity:0}to{transform:translateY(0);opacity:1}}
 @media(min-width:640px){.fr-overlay{align-items:center;padding:16px}.fr-sheet{border-bottom:3px solid var(--border,#f0e2c8);border-radius:28px}}
-@media(prefers-reduced-motion:reduce){.fr-sheet{animation:none}.fr-recording{animation:none}}
+@media(prefers-reduced-motion:reduce){.fr-sheet{animation:none}.fr-mic-live{animation:none}}
 .fr-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .fr-title{font-size:1.15rem;font-weight:800}
 .fr-close{width:40px;height:40px;border-radius:999px;background:var(--soft-yellow,#fff3d6);color:var(--ink-amber,#b45309);font-size:1.1rem;font-weight:800;cursor:pointer;border:none;flex-shrink:0}
-.fr-word{font-size:3.2rem;font-weight:800;line-height:1.15;margin:10px 0 2px;word-break:break-word}
-.fr-status{margin:12px 0;padding:12px 14px;border-radius:20px;background:var(--soft-blue,#e3f5fd);color:var(--ink-blue,#0b7ea8);font-weight:700;line-height:1.55;font-size:1rem}
+.fr-word{font-size:3.2rem;font-weight:800;line-height:1.15;margin:8px 0 2px;word-break:break-word;text-align:center}
+.fr-steps{display:flex;gap:6px;margin:14px 0 4px}
+.fr-step{flex:1;text-align:center;font-size:.82rem;font-weight:800;color:var(--dim,#7a8699);padding:7px 2px;border-radius:999px;background:var(--soft-blue,#e3f5fd);opacity:.55;transition:opacity .2s}
+.fr-step.fr-on{opacity:1;color:var(--ink-blue,#0b7ea8);outline:2px solid var(--accent,#2fb9ec)}
+.fr-step.fr-done{opacity:.9;color:var(--ink-green,#1e8a45);background:var(--soft-green,#d9f5e3)}
+.fr-mic{width:76px;height:76px;margin:14px auto 2px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:var(--soft-yellow,#fff3d6)}
+.fr-mic-live{background:var(--soft-red,#ffe0e0);animation:fr-pulse 1s ease-in-out infinite}
+@keyframes fr-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+.fr-level{height:10px;border-radius:999px;background:var(--border,#f0e2c8);overflow:hidden;margin:10px 6px 0}
+.fr-level-bar{height:100%;width:0%;border-radius:999px;background:var(--grass,#4cc96f);transition:width .08s linear}
+.fr-status{margin:12px 0;padding:12px 14px;border-radius:20px;background:var(--soft-blue,#e3f5fd);color:var(--ink-blue,#0b7ea8);font-weight:700;line-height:1.55;font-size:1.05rem;text-align:center}
 .fr-status.fr-good{background:var(--soft-green,#d9f5e3);color:var(--ink-green,#1e8a45)}
 .fr-status.fr-warn{background:var(--soft-amber,#fff1e6);color:var(--ink-amber,#b45309)}
 .fr-row{display:flex;gap:10px;margin-top:10px}
-.fr-btn{flex:1;min-height:56px;border:none;border-radius:999px;padding:12px 10px;font-size:1.08rem;font-weight:800;cursor:pointer;color:#fff;box-shadow:0 5px 0 rgba(34,48,74,.22);transition:transform 80ms,box-shadow 80ms,filter .15s;font-family:inherit}
+.fr-btn{flex:1;min-height:56px;border:none;border-radius:999px;padding:12px 10px;font-size:1.08rem;font-weight:800;cursor:pointer;color:#fff;box-shadow:0 5px 0 rgba(34,48,74,.22);transition:transform .08s,box-shadow .08s}
 .fr-btn:hover{filter:brightness(1.05)}
 .fr-btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(34,48,74,.22)}
-.fr-btn:disabled{opacity:.45;pointer-events:none}
-.fr-listen{background:var(--accent,#2fb9ec)}
-.fr-record{background:var(--grass,#4cc96f)}
-.fr-stop{background:#e5484d}
-.fr-play{background:var(--grape,#8b7cf6)}
+.fr-retry{background:var(--accent,#2fb9ec)}
 .fr-self-good{background:var(--grass,#4cc96f)}
 .fr-self-retry{background:var(--coral,#ff7a59)}
-.fr-recording{animation:fr-pulse 1s ease-in-out infinite}
-@keyframes fr-pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
-.fr-hint{margin-top:12px;font-size:.88rem;font-weight:600;color:var(--dim,#7a8699);line-height:1.5}
+.fr-hint{margin-top:12px;font-size:.85rem;font-weight:600;color:var(--dim,#7a8699);line-height:1.5;text-align:center}
 .fr-hidden{display:none!important}
 </style>
 <script>
 (function () {
   "use strict";
-  var overlay = null, els = {}, session = null;
+  var overlay = null, els = {}, run = null, runSeq = 0;
+  var PHASES = ["listen", "read", "compare", "result"];
 
   function pickVoice() {
     try {
@@ -165,26 +169,23 @@ elephant /ˈelɪfənt/ 大象`}),r.jsxs("div",{children:[r.jsx("label",{htmlFor:
         || null;
     } catch (e) { return null; }
   }
-  function speakStandard(word) {
-    try {
-      var synth = window.speechSynthesis;
-      if (!synth) { setStatus("这个浏览器不能朗读标准发音，可以请爸爸妈妈读给你听，再对比自己的录音。", "warn"); return; }
-      synth.cancel();
-      var u = new SpeechSynthesisUtterance(word.replace(/\.\.\./g, " "));
-      u.lang = "en-US"; u.rate = 0.82; u.pitch = 1.1;
-      var v = pickVoice(); if (v) u.voice = v;
-      synth.speak(u);
-    } catch (e) { /*朗读失败不打断录音流程*/ }
-  }
   function normalize(s) {
     return String(s || "").toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
   }
   function isMatch(heard, word) {
     var a = normalize(heard), n = normalize(word.replace(/\.\.\./g, " "));
     if (!a || !n) return false;
-    if (a === n || a.indexOf(n) !== -1) return true;
+    if (a === n || (" " + a + " ").indexOf(" " + n + " ") !== -1) return true;
     if (n.indexOf(" ") === -1 && a.indexOf(" ") === -1) {
-      return a[0] === n[0] && Math.abs(a.length - n.length) <= 2;
+      if (a[0] !== n[0]) return false;
+      // 小编辑距离容错: 识别把词听差一两个字母也算读对
+      var dp = [], i, j;
+      for (i = 0; i <= a.length; i++) dp[i] = [i];
+      for (j = 0; j <= n.length; j++) dp[0][j] = j;
+      for (i = 1; i <= a.length; i++) for (j = 1; j <= n.length; j++) {
+        dp[i][j] = Math.min(dp[i-1][j] + 1, dp[i][j-1] + 1, dp[i-1][j-1] + (a[i-1] === n[j-1] ? 0 : 1));
+      }
+      return dp[a.length][n.length] <= (n.length <= 4 ? 1 : 2);
     }
     return false;
   }
@@ -193,197 +194,337 @@ elephant /ˈelɪfənt/ 大象`}),r.jsxs("div",{children:[r.jsx("label",{htmlFor:
     els.status.textContent = text;
     els.status.className = "fr-status" + (kind ? " fr-" + kind : "");
   }
+  function setPhase(phase) {
+    var idx = PHASES.indexOf(phase);
+    if (els.steps) els.steps.forEach(function (el, i) {
+      el.className = "fr-step" + (i === idx ? " fr-on" : i < idx ? " fr-done" : "");
+    });
+    if (els.mic) {
+      els.mic.className = "fr-mic" + (phase === "read" ? " fr-mic-live" : "");
+      els.mic.textContent = phase === "listen" ? "🔊" : phase === "read" ? "🎤" : phase === "compare" ? "👂" : "⭐";
+    }
+    if (els.levelWrap) els.levelWrap.classList.toggle("fr-hidden", phase !== "read");
+  }
+  function delay(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+  function alive(id) { return run && run.id === id && overlay; }
 
-  function cleanupSession() {
-    if (!session) return;
-    if (session.recognition) { try { session.recognition.abort(); } catch (e) {} session.recognition = null; }
-    if (session.recogTimer) { clearTimeout(session.recogTimer); session.recogTimer = null; }
-    if (session.recTimer) { clearInterval(session.recTimer); session.recTimer = null; }
-    if (session.recorder && session.recorder.state !== "inactive") { try { session.recorder.stop(); } catch (e) {} }
-    if (session.stream) { session.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); session.stream = null; }
-    if (session.audioUrl) { try { URL.revokeObjectURL(session.audioUrl); } catch (e) {} session.audioUrl = null; }
-    session = null;
+  function speakStandard(word) {
+    return new Promise(function (resolve) {
+      var synth = window.speechSynthesis;
+      if (!synth) { resolve(false); return; }
+      var done = false;
+      function finish(ok) { if (!done) { done = true; resolve(ok); } }
+      try {
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(word.replace(/\.\.\./g, " "));
+        u.lang = "en-US"; u.rate = 0.82; u.pitch = 1.1;
+        var v = pickVoice(); if (v) u.voice = v;
+        u.onend = function () { finish(true); };
+        u.onerror = function () { finish(false); };
+        synth.speak(u);
+        // onend 在个别浏览器不触发时的兜底, 留足朗读时间免得录到标准音
+        setTimeout(function () { finish(true); }, Math.min(7000, 2600 + word.length * 220));
+      } catch (e) { finish(false); }
+    });
+  }
+
+  function releaseTemp(r) {
+    if (r.audioUrl) { try { URL.revokeObjectURL(r.audioUrl); } catch (e) {} r.audioUrl = null; }
+    r.blob = null; r.chunks = [];
+  }
+  function cleanupRun() {
+    if (!run) return;
+    var r = run; run = null; runSeq++;
+    (r.timers || []).forEach(function (t) { clearTimeout(t); clearInterval(t); });
+    if (r.raf) cancelAnimationFrame(r.raf);
+    if (r.recognition) { try { r.recognition.abort(); } catch (e) {} }
+    if (r.recorder && r.recorder.state !== "inactive") { try { r.recorder.stop(); } catch (e) {} }
+    if (r.stream) r.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+    if (r.playSource) { try { r.playSource.stop(); } catch (e) {} }
+    if (r.audioEl) { try { r.audioEl.pause(); } catch (e) {} }
+    if (r.audioCtx) { try { r.audioCtx.close(); } catch (e) {} }
+    releaseTemp(r);
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
   }
   function closePanel() {
-    cleanupSession();
+    cleanupRun();
     if (overlay) { overlay.remove(); overlay = null; els = {}; }
     document.removeEventListener("keydown", onKeydown, true);
   }
   function onKeydown(e) { if (e.key === "Escape") closePanel(); }
-
-  function showSelfEval(show) {
-    if (els.selfRow) els.selfRow.classList.toggle("fr-hidden", !show);
-  }
-
-  function recognitionErrorText(code) {
-    if (code === "not-allowed" || code === "service-not-allowed") {
-      return "麦克风没有打开：请在浏览器弹出的询问里点「允许」，如果已经点过拒绝，要去浏览器设置里把这个网站的麦克风改成允许。也可以先点下面「开始录音」再试一次。";
-    }
-    if (code === "network") {
-      return "语音识别服务连不上（国内网络经常这样），没关系，已切换到录音回放：点「开始录音」读一遍，听听自己的声音，再和标准发音对比。";
-    }
-    if (code === "no-speech") {
-      return "刚才没听到声音。再试一次：点「开始录音」，大声把这个词读出来，录完可以回放对比。";
-    }
-    if (code === "audio-capture") {
-      return "没找到麦克风，请检查设备有没有麦克风、是不是被别的应用占用了。也可以先听标准发音，大声跟读，再自己判断读得对不对。";
-    }
-    return "语音识别这次没成功，已切换到录音回放：点「开始录音」读一遍，听听自己的声音，再和标准发音对比。";
-  }
-
-  function startRecognition(word) {
-    var Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!Ctor) {
-      setStatus("这个浏览器不支持语音识别（iPhone 的 Safari 就是这样），已切换到录音回放：点「开始录音」，大声读出这个词，录完听听自己的声音，再和标准发音对比。", "warn");
-      return;
-    }
-    var settled = false;
-    function finish(fn) {
-      if (settled) return; settled = true;
-      if (session) {
-        if (session.recogTimer) { clearTimeout(session.recogTimer); session.recogTimer = null; }
-        session.recognition = null;
-      }
-      fn();
-    }
-    try {
-      var rec = new Ctor();
-      if (session) session.recognition = rec;
-      rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 3;
-      rec.onresult = function (ev) {
-        var alts = [];
-        try {
-          var res = ev.results[0];
-          for (var i = 0; i < res.length; i++) alts.push(res[i].transcript);
-        } catch (e) {}
-        finish(function () {
-          var heard = alts[0] || "";
-          var ok = alts.some(function (t) { return isMatch(t, word); });
-          if (ok) {
-            setStatus("🎉 读得真标准！我听到了「" + heard + "」。想再听听自己的声音，可以点「开始录音」录一遍回放。", "good");
-            showSelfEval(true);
-          } else {
-            setStatus("我听到了「" + (heard || "…") + "」，和「" + word + "」还不太像。先听一遍标准发音，再点「开始录音」录下来对比听听。", "warn");
-          }
-        });
-      };
-      rec.onerror = function (ev) {
-        finish(function () { setStatus(recognitionErrorText(ev && ev.error), "warn"); });
-      };
-      rec.onend = function () {
-        finish(function () { setStatus(recognitionErrorText("no-speech"), "warn"); });
-      };
-      setStatus("🎤 正在听你读，大声读出「" + word + "」吧！识别不准也没关系，下面还能录音回放对比。");
-      rec.start();
-      if (session) session.recogTimer = setTimeout(function () {
-        try { rec.stop(); } catch (e) {}
-        finish(function () { setStatus("等了一会儿没听清，已切换到录音回放：点「开始录音」读一遍，听听自己的声音，再和标准发音对比。", "warn"); });
-      }, 6000);
-    } catch (e) {
-      setStatus(recognitionErrorText(""), "warn");
-    }
-  }
+  function showRetry(show) { if (els.retryRow) els.retryRow.classList.toggle("fr-hidden", !show); }
+  function showSelfEval(show) { if (els.selfRow) els.selfRow.classList.toggle("fr-hidden", !show); }
 
   function micErrorText(err) {
     var name = err && err.name;
-    if (!window.isSecureContext) {
-      return "麦克风只能在安全连接（https）下打开，这个页面现在不是 https，所以录不了音。用 https 链接打开，或者先听标准发音、大声跟读，再自己判断。";
-    }
-    if (name === "NotAllowedError" || name === "SecurityError") {
-      return "麦克风权限被拒绝了。请在浏览器地址栏或设置里，把这个网站的麦克风改成「允许」，然后再点「开始录音」。也可以先听标准发音、大声跟读，再自己判断读得对不对。";
-    }
-    if (name === "NotFoundError" || name === "OverconstrainedError") {
-      return "没找到麦克风，请检查设备。也可以先听标准发音、大声跟读，再自己判断读得对不对。";
-    }
-    if (name === "NotReadableError") {
-      return "麦克风好像被别的应用占用了，关掉其他录音/通话应用再试。也可以先听标准发音、大声跟读，再自己判断。";
-    }
-    return "录音没能开始，再点一次「开始录音」试试；如果浏览器弹出询问，记得点「允许」。也可以先听标准发音、大声跟读，再自己判断。";
+    if (!window.isSecureContext) return "麦克风只能在安全连接（https）下打开，这个页面现在不是 https，所以录不了音。用 https 链接打开再试吧。";
+    if (name === "NotAllowedError" || name === "SecurityError") return "麦克风没有打开：请在浏览器弹出的询问里点「允许」；如果点过拒绝，去浏览器设置里把这个网站的麦克风改成允许，再点「再读一次」。";
+    if (name === "NotFoundError" || name === "OverconstrainedError") return "没找到麦克风，请检查设备有没有麦克风，再点「再读一次」。";
+    if (name === "NotReadableError") return "麦克风好像被别的应用占用了，关掉其他录音/通话应用，再点「再读一次」。";
+    return "录音没能开始，点「再读一次」试试；如果浏览器弹出询问，记得点「允许」。";
   }
 
-  function resetRecordButton() {
-    if (!els.recordBtn) return;
-    els.recordBtn.disabled = false;
-    els.recordBtn.className = "fr-btn fr-record";
-    els.recordBtn.textContent = "🎤 开始录音";
-  }
-
-  function stopRecording() {
-    if (session && session.recorder && session.recorder.state !== "inactive") {
-      try { session.recorder.stop(); } catch (e) {}
-    }
-  }
-
-  function startRecording(word) {
-    if (!session) return;
-    if (session.recorder && session.recorder.state === "recording") { stopRecording(); return; }
-    if (session.recognition) { try { session.recognition.abort(); } catch (e) {} session.recognition = null; }
-    if (session.recogTimer) { clearTimeout(session.recogTimer); session.recogTimer = null; }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof window.MediaRecorder === "undefined") {
-      setStatus("这个浏览器不支持录音回放。换新版 Safari 或 Chrome 就能录啦；现在先听标准发音、大声跟读，再自己判断读得对不对。", "warn");
-      showSelfEval(true);
-      return;
-    }
-    els.recordBtn.disabled = true;
-    els.recordBtn.textContent = "正在打开麦克风…";
-    setStatus("正在打开麦克风，如果弹出询问，请点「允许」哦。");
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      if (!session) { stream.getTracks().forEach(function (t) { t.stop(); }); return; }
-      session.stream = stream;
+  // 录音 + 静音检测: 读完静音约1秒自动停; 没出声6秒停; 最长9秒
+  function recordUntilQuiet(r) {
+    return new Promise(function (resolve) {
+      var chunks = r.chunks = [];
       var mime = "";
       var candidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"];
       for (var i = 0; i < candidates.length; i++) {
         try { if (window.MediaRecorder.isTypeSupported(candidates[i])) { mime = candidates[i]; break; } } catch (e) {}
       }
       var recorder;
-      try { recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
-      catch (e) { recorder = new MediaRecorder(stream); }
-      session.recorder = recorder;
-      var chunks = [];
+      try { recorder = mime ? new MediaRecorder(r.stream, { mimeType: mime }) : new MediaRecorder(r.stream); }
+      catch (e) { recorder = new MediaRecorder(r.stream); }
+      r.recorder = recorder;
+      var stopped = false;
+      function stop() {
+        if (stopped) return; stopped = true;
+        if (r.raf) cancelAnimationFrame(r.raf);
+        if (recorder.state !== "inactive") { try { recorder.stop(); } catch (e) {} }
+      }
+      r.stopRecording = stop;
       recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
       recorder.onstop = function () {
-        if (session && session.recTimer) { clearInterval(session.recTimer); session.recTimer = null; }
-        if (session && session.stream) { session.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); session.stream = null; }
-        resetRecordButton();
-        if (!session) return;
+        // 临时文件: 只存内存 Blob + 临时 URL, 不落盘不上传, 用完即释放
         var blob = new Blob(chunks, { type: recorder.mimeType || mime || "audio/webm" });
-        if (!blob.size) {
-          setStatus("刚才好像没录到声音，再点「开始录音」，靠近麦克风大声读一次吧。", "warn");
-          return;
-        }
-        if (session.audioUrl) { try { URL.revokeObjectURL(session.audioUrl); } catch (e) {} }
-        session.audioUrl = URL.createObjectURL(blob);
-        els.audio.src = session.audioUrl;
-        els.playBtn.disabled = false;
-        showSelfEval(true);
-        setStatus("录好啦！点「听我的录音」听听自己的，再点「听标准发音」对比一下，听听像不像 👂", "good");
+        r.blob = blob.size ? blob : null;
+        if (r.blob) r.audioUrl = URL.createObjectURL(r.blob);
+        resolve(r.blob);
       };
-      recorder.onerror = function () {
-        if (session && session.stream) { session.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); session.stream = null; }
-        resetRecordButton();
-        setStatus("录音中途出了点问题，再点「开始录音」试一次吧。", "warn");
-      };
+      recorder.onerror = function () { r.blob = null; resolve(null); };
       recorder.start();
-      var left = 8;
-      els.recordBtn.disabled = false;
-      els.recordBtn.className = "fr-btn fr-stop fr-recording";
-      els.recordBtn.textContent = "⏹ 读完啦，停下（" + left + "）";
-      setStatus("🔴 正在录音，大声读：「" + word + "」读完点红色按钮停下。");
-      session.recTimer = setInterval(function () {
-        left -= 1;
-        if (left <= 0) { stopRecording(); return; }
-        if (els.recordBtn) els.recordBtn.textContent = "⏹ 读完啦，停下（" + left + "）";
-      }, 1000);
-    }).catch(function (err) {
-      resetRecordButton();
-      setStatus(micErrorText(err), "warn");
-      showSelfEval(true);
+
+      var startedAt = Date.now(), lastLoudAt = 0, loudFrames = 0;
+      r.speechHeard = false;
+      var analyser = null, data = null;
+      try {
+        if (!r.audioCtx) r.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (r.audioCtx.state === "suspended") r.audioCtx.resume();
+        var src = r.audioCtx.createMediaStreamSource(r.stream);
+        analyser = r.audioCtx.createAnalyser();
+        analyser.fftSize = 2048;
+        src.connect(analyser);
+        data = new Float32Array(analyser.fftSize);
+      } catch (e) { analyser = null; }
+
+      if (!analyser) { // 没有音量检测就固定录4秒, 识别出结果会提前停
+        r.timers.push(setTimeout(stop, 4000));
+        return;
+      }
+      function tick() {
+        if (!alive(r.id) || stopped) return;
+        analyser.getFloatTimeDomainData(data);
+        var sum = 0;
+        for (var k = 0; k < data.length; k++) sum += data[k] * data[k];
+        var rms = Math.sqrt(sum / data.length);
+        if (els.levelBar) els.levelBar.style.width = Math.min(100, Math.round(rms * 320)) + "%";
+        var now = Date.now(), elapsed = now - startedAt;
+        if (rms > 0.02) {
+          loudFrames++;
+          if (loudFrames >= 2) { r.speechHeard = true; lastLoudAt = now; }
+        } else loudFrames = 0;
+        if (r.speechHeard && elapsed > 800 && now - lastLoudAt > 1000) { stop(); return; }
+        if (!r.speechHeard && elapsed > 6000) { stop(); return; }
+        if (elapsed > 9000) { stop(); return; }
+        r.raf = requestAnimationFrame(tick);
+      }
+      r.raf = requestAnimationFrame(tick);
     });
+  }
+
+  // 语音识别与录音并行; 结果存进 run, 由主流程在录音停下后比对
+  function startRecognition(r, word) {
+    var Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!Ctor) { r.recogState = "unavailable"; return; }
+    r.recogState = "pending";
+    try {
+      var rec = new Ctor();
+      r.recognition = rec;
+      rec.lang = "en-US"; rec.interimResults = true; rec.maxAlternatives = 3;
+      rec.onresult = function (ev) {
+        try {
+          var res = ev.results[ev.results.length - 1];
+          var alts = [];
+          for (var i = 0; i < res.length; i++) alts.push(res[i].transcript);
+          if (alts.length) { r.recogAlts = alts; r.speechHeard = true; }
+          if (res.isFinal) {
+            r.recogState = "done";
+            // 已识别完说明读完了, 稍等一下自动停录音进入比对
+            if (r.stopRecording) r.timers.push(setTimeout(function () { if (alive(r.id)) r.stopRecording(); }, 500));
+          }
+        } catch (e) {}
+      };
+      rec.onerror = function (ev) {
+        if (r.recogState === "pending") { r.recogState = "error"; r.recogError = ev && ev.error; }
+      };
+      rec.onend = function () {
+        if (r.recogState === "pending") r.recogState = r.recogAlts ? "done" : "error";
+      };
+      rec.start();
+    } catch (e) { r.recogState = "error"; }
+  }
+
+  function playRecording(r) {
+    return new Promise(function (resolve) {
+      if (!r.blob) { resolve(false); return; }
+      var done = false;
+      function finish(ok) { if (!done) { done = true; resolve(ok); } }
+      // 优先用 WebAudio 播放临时 Blob, 不受自动播放限制影响
+      try {
+        if (!r.audioCtx) r.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (r.audioCtx.state === "suspended") r.audioCtx.resume();
+        r.blob.arrayBuffer().then(function (buf) {
+          return r.audioCtx.decodeAudioData(buf);
+        }).then(function (audioBuf) {
+          if (!alive(r.id)) { finish(false); return; }
+          var src = r.audioCtx.createBufferSource();
+          src.buffer = audioBuf;
+          src.connect(r.audioCtx.destination);
+          r.playSource = src;
+          src.onended = function () { finish(true); };
+          src.start();
+          setTimeout(function () { finish(true); }, audioBuf.duration * 1000 + 1500);
+        }).catch(function () { playViaElement(); });
+      } catch (e) { playViaElement(); }
+      function playViaElement() {
+        if (!r.audioUrl) { finish(false); return; }
+        var audio = new Audio(r.audioUrl);
+        r.audioEl = audio;
+        audio.onended = function () { finish(true); };
+        audio.onerror = function () { finish(false); };
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () { finish(false); });
+        setTimeout(function () { finish(true); }, 12000);
+      }
+    });
+  }
+
+  async function startFlow(word) {
+    cleanupRun();
+    var r = run = {
+      id: ++runSeq, word: word, timers: [], raf: null, stream: null, recorder: null,
+      recognition: null, recogState: "unavailable", recogAlts: null, recogError: null,
+      blob: null, audioUrl: null, chunks: [], audioCtx: null, playSource: null,
+      audioEl: null, stopRecording: null, speechHeard: false
+    };
+    var id = r.id;
+    showRetry(false); showSelfEval(false);
+    if (els.levelBar) els.levelBar.style.width = "0%";
+
+    // 1) 先把麦克风准备好(要授权时先授权), 再播标准音, 免得孩子错过发音
+    setPhase("listen");
+    setStatus("🔊 听标准发音…");
+    var canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof window.MediaRecorder !== "undefined");
+    var micError = null;
+    if (canRecord) {
+      var slowTimer = setTimeout(function () {
+        if (alive(id)) setStatus("正在打开麦克风，如果弹出询问，请点「允许」哦。");
+      }, 900);
+      try {
+        r.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (err) { micError = err; }
+      clearTimeout(slowTimer);
+      if (!alive(id)) { if (r.stream) r.stream.getTracks().forEach(function (t) { t.stop(); }); return; }
+      setStatus("🔊 听标准发音…");
+    }
+    // 在用户点击的势头里把 AudioContext 唤醒, 后面自动回放才不会被拦
+    try {
+      r.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (r.audioCtx.state === "suspended") r.audioCtx.resume();
+    } catch (e) { r.audioCtx = null; }
+
+    await speakStandard(word);
+    if (!alive(id)) return;
+    await delay(300); // 等标准音尾巴散掉再录, 免得录进去
+    if (!alive(id)) return;
+
+    if (!canRecord || micError) {
+      // 录不了音时, 识别能用就只靠识别判读; 都不能用就自评
+      var Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!micError && Ctor) {
+        setPhase("read");
+        setStatus("🎤 请跟读：「" + word + "」");
+        startRecognition(r, word);
+        var waited = 0;
+        while (alive(id) && r.recogState === "pending" && waited < 7000) { await delay(200); waited += 200; }
+        if (!alive(id)) return;
+        setPhase("compare"); setStatus("👂 比对中…");
+        await delay(250);
+        if (!alive(id)) return;
+        finishByRecognition(r, word);
+        return;
+      }
+      setPhase("result");
+      setStatus(canRecord ? micErrorText(micError)
+        : "这个浏览器不支持录音。换新版 Safari 或 Chrome 就能跟读啦；现在先大声读一遍，自己判断读得对不对。", "warn");
+      showSelfEval(true);
+      return;
+    }
+
+    // 2) 播完自动录音 + 并行识别, 读完(静音/超时)自动停
+    setPhase("read");
+    setStatus("🎤 请跟读：「" + word + "」读完不用点任何按钮哦。");
+    startRecognition(r, word);
+    await recordUntilQuiet(r);
+    if (!alive(id)) return;
+    if (r.stream) { r.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} }); r.stream = null; }
+
+    // 3) 直接比对
+    setPhase("compare");
+    setStatus("👂 比对中…");
+    if (r.recogState === "pending") { // 给识别一点收尾时间
+      var w2 = 0;
+      while (alive(id) && r.recogState === "pending" && w2 < 2500) { await delay(200); w2 += 200; }
+      if (!alive(id)) return;
+      if (r.recogState === "pending") {
+        try { r.recognition && r.recognition.abort(); } catch (e) {}
+        r.recogState = r.recogAlts ? "done" : "error";
+      }
+    }
+    if (r.recogAlts && r.recogAlts.length) { finishByRecognition(r, word); return; }
+
+    if (!r.speechHeard || !r.blob) {
+      releaseTemp(r);
+      setPhase("result");
+      setStatus("刚才没听到声音，靠近一点，大声读出来试试！", "warn");
+      showRetry(true);
+      return;
+    }
+
+    // 识别不可用(不支持/连不上): 自动依次回放标准音和孩子的录音, 无需点听
+    setStatus("👂 先听标准发音…");
+    await speakStandard(word);
+    if (!alive(id)) return;
+    await delay(350);
+    if (!alive(id)) return;
+    setStatus("🎧 再听听你读的…");
+    await playRecording(r);
+    if (!alive(id)) return;
+    releaseTemp(r); // 临时录音用完即删
+    setPhase("result");
+    setStatus("听起来像不像？像就点 ✅，不太像点 🔁 再读一次。");
+    showSelfEval(true);
+  }
+
+  function finishByRecognition(r, word) {
+    releaseTemp(r);
+    setPhase("result");
+    var alts = r.recogAlts || [];
+    var heard = alts[0] || "";
+    var ok = alts.some(function (t) { return isMatch(t, word); });
+    if (ok) {
+      setStatus("🎉 读得真标准！我听到了「" + heard + "」。", "good");
+    } else if (heard) {
+      setStatus("我听到了「" + heard + "」，和「" + word + "」还不太像，再读一次试试！", "warn");
+    } else {
+      setStatus("刚才没听清，再大声读一次试试！", "warn");
+    }
+    showRetry(true);
   }
 
   function openPanel(word) {
     closePanel();
-    session = { recognition: null, recogTimer: null, recorder: null, stream: null, audioUrl: null, recTimer: null };
     overlay = document.createElement("div");
     overlay.className = "fr-overlay";
     var themeHost = document.querySelector("[data-theme]");
@@ -393,53 +534,45 @@ elephant /ˈelɪfənt/ 大象`}),r.jsxs("div",{children:[r.jsx("label",{htmlFor:
         '<div class="fr-top"><div class="fr-title">🎤 跟我读</div>' +
         '<button type="button" class="fr-close" aria-label="关闭跟我读">✕</button></div>' +
         '<div class="fr-word"></div>' +
+        '<div class="fr-steps">' +
+          '<div class="fr-step">🔊 听标准音</div><div class="fr-step">🎤 请跟读</div>' +
+          '<div class="fr-step">👂 比对中</div><div class="fr-step">⭐ 结果</div>' +
+        '</div>' +
+        '<div class="fr-mic">🔊</div>' +
+        '<div class="fr-level fr-hidden"><div class="fr-level-bar"></div></div>' +
         '<div class="fr-status" aria-live="polite"></div>' +
-        '<div class="fr-row">' +
-          '<button type="button" class="fr-btn fr-listen">🔊 听标准发音</button>' +
-          '<button type="button" class="fr-btn fr-record">🎤 开始录音</button>' +
-        '</div>' +
-        '<div class="fr-row">' +
-          '<button type="button" class="fr-btn fr-play" disabled>▶️ 听我的录音</button>' +
-        '</div>' +
         '<div class="fr-row fr-self fr-hidden">' +
           '<button type="button" class="fr-btn fr-self-good">✅ 我读对了</button>' +
-          '<button type="button" class="fr-btn fr-self-retry">🔁 再练一次</button>' +
+          '<button type="button" class="fr-btn fr-self-retry">🔁 再读一次</button>' +
         '</div>' +
-        '<p class="fr-hint">录音只在这台设备上回放，不会上传。读对了就点 ✅，不太像就点 🔁 再练一次。</p>' +
+        '<div class="fr-row fr-retry-row fr-hidden">' +
+          '<button type="button" class="fr-btn fr-retry">🔁 再读一次</button>' +
+        '</div>' +
+        '<p class="fr-hint">录音只是临时文件，只在这台设备上比对，用完自动删掉，不会上传。</p>' +
       '</div>';
     document.body.appendChild(overlay);
     els = {
       status: overlay.querySelector(".fr-status"),
-      recordBtn: overlay.querySelector(".fr-record"),
-      playBtn: overlay.querySelector(".fr-play"),
+      mic: overlay.querySelector(".fr-mic"),
+      steps: Array.prototype.slice.call(overlay.querySelectorAll(".fr-step")),
+      levelWrap: overlay.querySelector(".fr-level"),
+      levelBar: overlay.querySelector(".fr-level-bar"),
       selfRow: overlay.querySelector(".fr-self"),
-      audio: new Audio()
+      retryRow: overlay.querySelector(".fr-retry-row")
     };
     overlay.querySelector(".fr-sheet").setAttribute("aria-label", "跟我读 " + word);
     overlay.querySelector(".fr-word").textContent = word;
     overlay.addEventListener("click", function (e) { if (e.target === overlay) closePanel(); });
     overlay.querySelector(".fr-close").addEventListener("click", closePanel);
-    overlay.querySelector(".fr-listen").addEventListener("click", function () { speakStandard(word); });
-    els.recordBtn.addEventListener("click", function () { startRecording(word); });
-    els.playBtn.addEventListener("click", function () {
-      if (!session || !session.audioUrl) return;
-      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
-      els.audio.currentTime = 0;
-      var p = els.audio.play();
-      if (p && p.catch) p.catch(function () { setStatus("录音回放没成功，再录一次试试吧。", "warn"); });
-    });
+    overlay.querySelector(".fr-retry").addEventListener("click", function () { startFlow(word); });
+    overlay.querySelector(".fr-self-retry").addEventListener("click", function () { startFlow(word); });
     overlay.querySelector(".fr-self-good").addEventListener("click", function () {
+      showSelfEval(false);
       setStatus("🎉 太棒了！「" + word + "」读对啦，继续加油！", "good");
-      showSelfEval(false);
-      els.playBtn.disabled = !(session && session.audioUrl);
-    });
-    overlay.querySelector(".fr-self-retry").addEventListener("click", function () {
-      showSelfEval(false);
-      setStatus("好，先听一遍标准发音，再点「开始录音」大声读一次，你可以的！");
-      speakStandard(word);
+      showRetry(true);
     });
     document.addEventListener("keydown", onKeydown, true);
-    startRecognition(word);
+    startFlow(word); // 一键开始: 自动播标准音 -> 自动录音 -> 自动比对
   }
 
   document.addEventListener("click", function (e) {
