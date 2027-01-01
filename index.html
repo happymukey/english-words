@@ -17,6 +17,644 @@
 <body>
 <div id="root"></div>
 <noscript><p style="padding:2rem;text-align:center;font-family:sans-serif">这个背单词工具需要开启 JavaScript 才能运行哦。</p></noscript>
+<!-- multi-profile (two kids) + louder audio layer -->
+<style id="yy-profile-style">
+.yy-overlay{position:fixed;inset:0;z-index:9990;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.yy-picker{max-width:600px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center}
+.yy-picker h2{font-size:2rem;line-height:1.2;margin:6px 0 4px}
+.yy-picker .yy-sub{font-weight:700;color:var(--dim,#7a8699);margin:0 0 20px}
+.yy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px}
+.yy-card{position:relative}
+.yy-card-main{display:block;width:100%;min-height:196px;padding:20px 10px 16px;border-radius:28px;border:3px solid var(--border,#f0e2c8);background:var(--surface,#fff);color:var(--text,#22304a);box-shadow:0 6px 0 var(--card-shadow,rgba(34,48,74,.08));cursor:pointer;font:inherit;transition:transform .12s}
+.yy-card-main:active{transform:scale(.96)}
+.yy-card-main.yy-current{border-color:var(--accent,#2fb9ec);box-shadow:0 6px 0 var(--card-shadow,rgba(34,48,74,.08)),0 0 0 3px var(--accent,#2fb9ec)}
+.yy-avatar{display:flex;align-items:center;justify-content:center;width:96px;height:96px;margin:0 auto 10px;border-radius:50%;font-size:58px;line-height:1}
+.yy-name{display:block;font-size:1.45rem;font-weight:800;word-break:break-word}
+.yy-stats{display:block;margin-top:4px;font-size:.92rem;font-weight:700;color:var(--dim,#7a8699)}
+.yy-badge{display:inline-block;margin-top:8px;padding:2px 12px;border-radius:999px;background:var(--soft-blue,#e3f5fd);color:var(--ink-blue,#0b7ea8);font-size:.85rem;font-weight:800}
+.yy-edit{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:2px solid var(--border,#f0e2c8);background:var(--surface,#fff);font-size:19px;cursor:pointer;z-index:2}
+.yy-add{border-style:dashed;background:transparent;box-shadow:none;color:var(--dim,#7a8699)}
+.yy-add .yy-avatar{background:var(--soft-yellow,#fff3d6);color:var(--ink-amber,#b45309);font-size:52px;font-weight:800}
+.yy-tip{margin:22px auto 0;max-width:480px;padding:12px 16px;border-radius:20px;background:var(--soft-yellow,#fff3d6);color:var(--example-ink,#5b4a1f);font-weight:700;line-height:1.55;font-size:.95rem}
+.yy-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:3px solid var(--border,#f0e2c8);background:var(--surface,#fff);color:var(--text,#22304a);font-size:20px;font-weight:800;cursor:pointer;z-index:3}
+.yy-modal-wrap{position:fixed;inset:0;z-index:9995;background:rgba(20,26,44,.48);display:flex;align-items:flex-end;justify-content:center}
+.yy-modal{width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;background:var(--surface,#fff);color:var(--text,#22304a);border-radius:28px 28px 0 0;padding:22px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:640px){.yy-modal-wrap{align-items:center;padding:20px}.yy-modal{border-radius:28px}}
+.yy-modal h3{font-size:1.4rem;margin:0 0 14px}
+.yy-modal label.yy-lab{display:block;font-weight:800;margin:14px 0 8px}
+.yy-input{width:100%;min-height:56px;padding:12px 16px;border-radius:18px;border:3px solid var(--border,#f0e2c8);background:var(--bg,#fff7e8);color:var(--text,#22304a);font:inherit;font-size:1.2rem;font-weight:700;box-sizing:border-box}
+.yy-input:focus{outline:none;border-color:var(--accent,#2fb9ec)}
+.yy-avatars{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px}
+.yy-avatars button{min-height:56px;border-radius:18px;border:3px solid transparent;background:var(--bg,#fff7e8);font-size:32px;cursor:pointer}
+.yy-avatars button[aria-pressed="true"]{border-color:var(--accent,#2fb9ec);background:var(--soft-blue,#e3f5fd)}
+.yy-colors{display:flex;gap:10px;flex-wrap:wrap}
+.yy-colors button{width:48px;height:48px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.yy-colors button[aria-pressed="true"]{border-color:var(--text,#22304a)}
+.yy-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.yy-btn{flex:1;min-height:56px;padding:12px 18px;border:none;border-radius:999px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;box-shadow:0 5px 0 var(--chunk-shadow,rgba(34,48,74,.22))}
+.yy-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--chunk-shadow,rgba(34,48,74,.22))}
+.yy-btn-primary{background:var(--coral,#ff7a59);color:#fff}
+.yy-btn-plain{background:var(--bg,#fff7e8);color:var(--text,#22304a)}
+.yy-btn-danger{background:#e5484d;color:#fff}
+.yy-error{min-height:1.4em;margin:10px 0 0;font-weight:800;color:var(--ink-red,#b4232a)}
+.yy-homebar{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin:0 0 14px;padding:8px 14px;border-radius:999px;border:3px solid var(--border,#f0e2c8);background:var(--surface,#fff);color:var(--text,#22304a);font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--card-shadow,rgba(34,48,74,.08));position:relative;z-index:2;text-align:left}
+.yy-homebar .yy-hb-avatar{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;font-size:24px;flex-shrink:0}
+.yy-homebar .yy-hb-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yy-homebar .yy-hb-switch{flex-shrink:0;padding:6px 14px;border-radius:999px;background:var(--accent,#2fb9ec);color:#fff}
+.yy-parent{margin-top:14px;padding:16px;border-radius:22px;background:var(--bg,#fff7e8)}
+.yy-parent h3{margin:0 0 6px;font-size:1.1rem}
+.yy-parent .yy-note{margin:0 0 12px;font-size:.9rem;font-weight:600;color:var(--dim,#7a8699);line-height:1.55}
+.yy-prow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:2px dashed var(--border,#f0e2c8);flex-wrap:wrap}
+.yy-prow .yy-pavatar{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;font-size:28px;flex-shrink:0}
+.yy-prow .yy-pinfo{flex:1;min-width:120px}
+.yy-prow .yy-pname{font-weight:800}
+.yy-prow .yy-pstats{font-size:.85rem;font-weight:700;color:var(--dim,#7a8699)}
+.yy-pbtn{min-height:44px;padding:8px 14px;border-radius:999px;border:none;font:inherit;font-weight:800;cursor:pointer;background:var(--surface,#fff);color:var(--text,#22304a);box-shadow:0 3px 0 var(--card-shadow,rgba(34,48,74,.12))}
+.yy-pbtn.yy-pbtn-main{background:var(--accent,#2fb9ec);color:#fff}
+.yy-pbtn.yy-pbtn-del{color:var(--ink-red,#b4232a)}
+.yy-vol{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.yy-vol input[type=range]{flex:1;min-width:160px;min-height:44px;accent-color:var(--accent,#2fb9ec)}
+.yy-vol .yy-vol-val{font-weight:800;min-width:52px;text-align:right}
+@media(prefers-reduced-motion:reduce){.yy-card-main,.yy-btn{transition:none}}
+</style>
+<script>
+(function () {
+  "use strict";
+  /* ============ 多小朋友档案 ============
+     每个孩子一份独立存档: 学习进度/星星/打卡(activity)/每日量/皮肤/册次/
+     自定义单词本都在主存档 yingyu-beidanci-v1 里, 外研版起点/册次在 wy-* 里。
+     当前孩子的存档放在主 key 上(应用照常读写, 导出/导入/清空自然只针对当前孩子),
+     其他孩子的存档存在 主key::档案id 里, 切换时互换并刷新页面。 */
+  var APP_KEY = "yingyu-beidanci-v1";
+  var AUX_KEYS = ["wy-version", "wy-book-y", "wy-book-s"];
+  var ALL_KEYS = [APP_KEY].concat(AUX_KEYS);
+  var META_KEY = "yingyu-profiles-v1";
+  var SKIP_KEY = "yy-skip-picker";
+  var AVATARS = ["🦊", "🐰", "🐼", "🐯", "🐸", "🐵", "🦁", "🐶", "🐱", "🦄", "🐳", "🦖", "🐷", "🐨"];
+  var COLORS = ["#ffe9e2", "#e3f5fd", "#d9f5e3", "#fff3d6", "#ffe0ec", "#e6e0ff"];
+  var memFallback = {};
+
+  function lsGet(k) {
+    try { return window.localStorage.getItem(k); }
+    catch (e) { return Object.prototype.hasOwnProperty.call(memFallback, k) ? memFallback[k] : null; }
+  }
+  function lsSet(k, v) {
+    try { window.localStorage.setItem(k, v); } catch (e) { memFallback[k] = v; }
+  }
+  function lsRemove(k) {
+    try { window.localStorage.removeItem(k); } catch (e) { delete memFallback[k]; }
+  }
+  function slotKey(id, k) { return k + "::" + id; }
+  function newId() { return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+
+  function saveMeta() { lsSet(META_KEY, JSON.stringify(meta)); }
+  function currentProfile() {
+    for (var i = 0; i < meta.profiles.length; i++) if (meta.profiles[i].id === meta.currentId) return meta.profiles[i];
+    return meta.profiles[0];
+  }
+  function profileById(id) {
+    for (var i = 0; i < meta.profiles.length; i++) if (meta.profiles[i].id === id) return meta.profiles[i];
+    return null;
+  }
+  function saveActiveToSlot(id) {
+    ALL_KEYS.forEach(function (k) {
+      var v = lsGet(k);
+      if (v == null) lsRemove(slotKey(id, k)); else lsSet(slotKey(id, k), v);
+    });
+  }
+  function loadSlotToActive(id) {
+    ALL_KEYS.forEach(function (k) {
+      var v = lsGet(slotKey(id, k));
+      if (v == null) lsRemove(k); else lsSet(k, v);
+    });
+  }
+  function removeSlot(id) {
+    ALL_KEYS.forEach(function (k) { lsRemove(slotKey(id, k)); });
+  }
+  function setSkipFlag() {
+    try { window.sessionStorage.setItem(SKIP_KEY, meta.currentId + "|" + Date.now()); } catch (e) {}
+  }
+  function consumeSkipFlag() {
+    try {
+      var v = window.sessionStorage.getItem(SKIP_KEY);
+      window.sessionStorage.removeItem(SKIP_KEY);
+      if (!v) return false;
+      var parts = v.split("|");
+      return parts[0] === meta.currentId && Date.now() - Number(parts[1] || 0) < 60000;
+    } catch (e) { return false; }
+  }
+
+  /* ---- 初始化: 旧单人进度自动归入第一个档案, 并预建第二个档案 ---- */
+  var meta = null;
+  try { meta = JSON.parse(lsGet(META_KEY) || "null"); } catch (e) { meta = null; }
+  if (!meta || !Array.isArray(meta.profiles) || !meta.profiles.length) {
+    var p1 = { id: newId(), name: "小朋友1", avatar: "🦊", color: COLORS[0], volume: 150, createdAt: Date.now() };
+    var p2 = { id: newId(), name: "小朋友2", avatar: "🐰", color: COLORS[1], volume: 150, createdAt: Date.now() };
+    meta = { v: 1, currentId: p1.id, profiles: [p1, p2] };
+    saveActiveToSlot(p1.id); /* 现有进度原样归入第一个档案, 主 key 不动 */
+    saveMeta();
+  } else {
+    if (!profileById(meta.currentId)) meta.currentId = meta.profiles[0].id;
+    meta.profiles.forEach(function (p) {
+      if (!p.avatar) p.avatar = "🦊";
+      if (!p.color) p.color = COLORS[0];
+      if (!(p.volume >= 50 && p.volume <= 200)) p.volume = 150;
+    });
+    /* 修复不一致: 主 key 空了就从当前档案恢复; 档案槽空了就把主 key 存回去 */
+    if (lsGet(APP_KEY) == null && lsGet(slotKey(meta.currentId, APP_KEY)) != null) loadSlotToActive(meta.currentId);
+    else if (lsGet(APP_KEY) != null && lsGet(slotKey(meta.currentId, APP_KEY)) == null) saveActiveToSlot(meta.currentId);
+    saveMeta();
+  }
+  var skipPickerOnce = consumeSkipFlag();
+
+  function statsOf(id) {
+    var raw = id === meta.currentId ? lsGet(APP_KEY) : lsGet(slotKey(id, APP_KEY));
+    var stars = 0, learned = 0;
+    try {
+      var st = JSON.parse(raw || "null");
+      if (st) {
+        if (st.progress) learned = Object.keys(st.progress).length;
+        if (st.activity) Object.keys(st.activity).forEach(function (d) { stars += (st.activity[d] && st.activity[d].stars) || 0; });
+      }
+    } catch (e) {}
+    return { stars: stars, learned: learned };
+  }
+
+  function switchTo(id) {
+    if (id === meta.currentId) { closePicker(); return; }
+    saveActiveToSlot(meta.currentId);
+    loadSlotToActive(id);
+    meta.currentId = id;
+    saveMeta();
+    setSkipFlag();
+    window.location.reload();
+  }
+
+  /* ============ 音量优化 ============
+     发音/例句: volume 拉满(按家长设置, 默认150%即最大), 选清晰的英文语音, 语速适合小学生。
+     录音回放/音效: WebAudio 增益放大 + 压缩限幅防爆音(见跟我读回放与试听音效)。 */
+  function volumePct() {
+    var p = currentProfile();
+    return p && p.volume >= 50 && p.volume <= 200 ? p.volume : 150;
+  }
+  window.__yyGainValue = function () { return volumePct() / 100; };
+
+  var sharedCtx = null;
+  function audioCtx() {
+    if (!sharedCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { sharedCtx = new AC(); } catch (e) { return null; }
+    }
+    if (sharedCtx.state === "suspended") { try { sharedCtx.resume(); } catch (e) {} }
+    return sharedCtx;
+  }
+  function unlockAudio() {
+    var ctx = audioCtx();
+    if (ctx) {
+      try {
+        var buf = ctx.createBuffer(1, 1, 22050);
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch (e) {}
+    }
+    try {
+      if (window.speechSynthesis) {
+        window.speechSynthesis.getVoices();
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      }
+    } catch (e) {}
+  }
+  ["pointerdown", "touchstart", "click"].forEach(function (ev) {
+    document.addEventListener(ev, unlockAudio, { passive: true });
+  });
+
+  /* 增益 + 限幅链: 给音效/试听用, 跟我读的录音回放也用同样的参数 */
+  function boostedChain(ctx) {
+    var gain = ctx.createGain();
+    gain.gain.value = window.__yyGainValue();
+    var comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -12; comp.knee.value = 6; comp.ratio.value = 12;
+    comp.attack.value = 0.003; comp.release.value = 0.25;
+    gain.connect(comp); comp.connect(ctx.destination);
+    return gain;
+  }
+  function playChime() {
+    var ctx = audioCtx();
+    if (!ctx) return;
+    try {
+      var out = boostedChain(ctx);
+      [659.25, 880].forEach(function (freq, i) {
+        var osc = ctx.createOscillator(), g = ctx.createGain();
+        var t0 = ctx.currentTime + i * 0.16;
+        osc.type = "sine"; osc.frequency.value = freq;
+        g.gain.setValueAtTime(0, t0);
+        g.gain.linearRampToValueAtTime(0.55, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.42);
+        osc.connect(g); g.connect(out);
+        osc.start(t0); osc.stop(t0 + 0.45);
+      });
+    } catch (e) {}
+  }
+  window.__yyPlayChime = playChime;
+
+  var NOVELTY = /bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|junior|kathy|organ|princess|ralph|superstar|trinoids|whisper|zarvox|albert|fred|grandma|grandpa|rocko|sandy|shelley|eddy|flo|reed/i;
+  var bestVoice = null, voiceCacheKey = "";
+  function pickBestVoice() {
+    var synth = window.speechSynthesis;
+    if (!synth || !synth.getVoices) return null;
+    var voices = synth.getVoices() || [];
+    var key = voices.length + ":" + (voices[0] ? voices[0].name : "");
+    if (bestVoice && key === voiceCacheKey) return bestVoice;
+    voiceCacheKey = key;
+    var best = null, bestScore = -1e9;
+    voices.forEach(function (v) {
+      var lang = (v.lang || "").toLowerCase().replace("_", "-");
+      var score = 0;
+      if (lang === "en-us") score += 50;
+      else if (lang === "en-gb") score += 32;
+      else if (lang.indexOf("en") === 0) score += 20;
+      else score -= 200;
+      if (/samantha|aria|jenny|zira|google us english|natural|neural|premium|enhanced/i.test(v.name)) score += 28;
+      if (/female/i.test(v.name)) score += 6;
+      if (v.localService) score += 8;
+      if (NOVELTY.test(v.name)) score -= 90;
+      if (score > bestScore) { bestScore = score; best = v; }
+    });
+    bestVoice = bestScore > -100 ? best : null;
+    return bestVoice;
+  }
+  try {
+    var synth0 = window.speechSynthesis;
+    if (synth0 && synth0.speak && !synth0.__yyWrapped) {
+      var origSpeak = synth0.speak.bind(synth0);
+      synth0.speak = function (u) {
+        try {
+          if (u) {
+            u.volume = Math.min(1, volumePct() / 100);
+            if (!u.rate || u.rate > 0.92) u.rate = 0.82;
+            else if (u.rate < 0.65) u.rate = 0.72;
+            if (!u.pitch || u.pitch > 1.15) u.pitch = 1.05;
+            u.lang = "en-US";
+            var v = pickBestVoice();
+            if (v) u.voice = v;
+          }
+          if (synth0.paused) synth0.resume();
+        } catch (e) {}
+        return origSpeak(u);
+      };
+      synth0.__yyWrapped = true;
+      if (synth0.addEventListener) synth0.addEventListener("voiceschanged", function () { bestVoice = null; voiceCacheKey = ""; pickBestVoice(); });
+      pickBestVoice();
+    }
+  } catch (e) {}
+
+  function speakTest() {
+    unlockAudio();
+    try {
+      var synth = window.speechSynthesis;
+      if (!synth) { playChime(); return; }
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance("Hello! Great job! Let's learn English.");
+      u.lang = "en-US"; u.rate = 0.82; u.pitch = 1.05;
+      synth.speak(u);
+    } catch (e) { playChime(); }
+  }
+
+  /* ============ 界面: 选小朋友 / 编辑档案 / 删除确认 ============ */
+  var overlay = null, modalWrap = null, pickerClosable = false;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function syncTheme(el) {
+    if (!el) return;
+    var shell = document.querySelector("#root .theme-shell");
+    var theme = shell && shell.getAttribute("data-theme");
+    if (theme) el.setAttribute("data-theme", theme);
+  }
+
+  function renderPicker() {
+    if (!overlay) return;
+    syncTheme(overlay);
+    var cards = meta.profiles.map(function (p) {
+      var st = statsOf(p.id);
+      var cur = p.id === meta.currentId;
+      return '<div class="yy-card">' +
+        '<button type="button" class="yy-edit" data-yy-edit="' + p.id + '" aria-label="改' + esc(p.name) + '的名字和头像">✏️</button>' +
+        '<button type="button" class="yy-card-main' + (cur ? " yy-current" : "") + '" data-yy-pick="' + p.id + '" aria-label="我是' + esc(p.name) + '，开始学习">' +
+          '<span class="yy-avatar" style="background:' + esc(p.color) + '" aria-hidden="true">' + esc(p.avatar) + "</span>" +
+          '<span class="yy-name font-display">' + esc(p.name) + "</span>" +
+          '<span class="yy-stats">⭐ ' + st.stars + " · 学过 " + st.learned + " 个词</span>" +
+          (cur ? '<span class="yy-badge">上次学到这里</span>' : "") +
+        "</button></div>";
+    }).join("");
+    overlay.innerHTML =
+      (pickerClosable ? '<button type="button" class="yy-close" data-yy-close aria-label="先不换，回去学习">✕</button>' : "") +
+      '<div class="yy-picker" role="dialog" aria-modal="true" aria-label="选择小朋友">' +
+        '<div style="font-size:3rem" aria-hidden="true">🦊</div>' +
+        '<h2 class="font-display">谁来学英语？</h2>' +
+        '<p class="yy-sub">点自己的头像开始，每个小朋友的进度分开记哦</p>' +
+        '<div class="yy-grid">' + cards +
+          '<div class="yy-card"><button type="button" class="yy-card-main yy-add" data-yy-add aria-label="新建小朋友档案">' +
+            '<span class="yy-avatar" aria-hidden="true">＋</span>' +
+            '<span class="yy-name font-display">新建小朋友</span>' +
+            '<span class="yy-stats">再加一个档案</span>' +
+          "</button></div>" +
+        "</div>" +
+        '<p class="yy-tip">🔊 声音小的话：iPhone 请关掉侧边静音开关，并把媒体音量调高，网页声音才够大。点头像旁的 ✏️ 可以改名字、换头像。</p>' +
+      "</div>";
+    overlay.querySelectorAll("[data-yy-pick]").forEach(function (btn) {
+      btn.addEventListener("click", function () { unlockAudio(); switchTo(btn.getAttribute("data-yy-pick")); });
+    });
+    overlay.querySelectorAll("[data-yy-edit]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openEditor({ mode: "edit", profile: profileById(btn.getAttribute("data-yy-edit")), after: "stay" }); });
+    });
+    var addBtn = overlay.querySelector("[data-yy-add]");
+    if (addBtn) addBtn.addEventListener("click", function () { openEditor({ mode: "create", after: "switch" }); });
+    var closeBtn = overlay.querySelector("[data-yy-close]");
+    if (closeBtn) closeBtn.addEventListener("click", closePicker);
+  }
+
+  function openPicker(closable) {
+    pickerClosable = !!closable;
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.className = "yy-overlay theme-shell";
+      overlay.id = "yy-picker";
+      document.body.appendChild(overlay);
+    }
+    overlay.style.display = "";
+    renderPicker();
+  }
+  function closePicker() {
+    if (overlay) overlay.style.display = "none";
+  }
+
+  function closeModal() {
+    if (modalWrap) { modalWrap.remove(); modalWrap = null; }
+  }
+  function openModal(html) {
+    closeModal();
+    modalWrap = document.createElement("div");
+    modalWrap.className = "yy-modal-wrap";
+    modalWrap.innerHTML = '<div class="yy-modal" role="dialog" aria-modal="true">' + html + "</div>";
+    document.body.appendChild(modalWrap);
+    syncTheme(modalWrap.querySelector(".yy-modal"));
+    modalWrap.addEventListener("click", function (e) { if (e.target === modalWrap) closeModal(); });
+    return modalWrap.querySelector(".yy-modal");
+  }
+
+  function openEditor(opts) {
+    var isCreate = opts.mode === "create";
+    var p = opts.profile || null;
+    var usedAvatars = meta.profiles.map(function (x) { return x.avatar; });
+    var avatar = p ? p.avatar : (AVATARS.filter(function (a) { return usedAvatars.indexOf(a) < 0; })[0] || "🦊");
+    var color = p ? p.color : COLORS[meta.profiles.length % COLORS.length];
+    var name = p ? p.name : "小朋友" + (meta.profiles.length + 1);
+    var modal = openModal(
+      "<h3 class=\"font-display\">" + (isCreate ? "➕ 新建小朋友档案" : "✏️ 改名字 / 换头像") + "</h3>" +
+      '<label class="yy-lab" for="yy-name-input">名字</label>' +
+      '<input id="yy-name-input" class="yy-input" maxlength="10" value="' + esc(name) + '" placeholder="如：小明、姐姐、弟弟" autocomplete="off" />' +
+      '<span class="yy-lab">选个头像</span>' +
+      '<div class="yy-avatars" role="group" aria-label="选择头像">' +
+        AVATARS.map(function (a) {
+          return '<button type="button" data-yy-avatar="' + a + '" aria-pressed="' + (a === avatar) + '" aria-label="头像 ' + a + '">' + a + "</button>";
+        }).join("") +
+      "</div>" +
+      '<span class="yy-lab">头像底色</span>' +
+      '<div class="yy-colors" role="group" aria-label="选择头像底色">' +
+        COLORS.map(function (c) {
+          return '<button type="button" data-yy-color="' + c + '" aria-pressed="' + (c === color) + '" aria-label="底色" style="background:' + c + '"></button>';
+        }).join("") +
+      "</div>" +
+      '<p class="yy-error" role="alert"></p>' +
+      '<div class="yy-actions">' +
+        '<button type="button" class="yy-btn yy-btn-plain" data-yy-cancel>取消</button>' +
+        '<button type="button" class="yy-btn yy-btn-primary" data-yy-save>' + (isCreate && opts.after === "switch" ? "保存，开始学习" : "保存") + "</button>" +
+      "</div>"
+    );
+    modal.querySelectorAll("[data-yy-avatar]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        avatar = btn.getAttribute("data-yy-avatar");
+        modal.querySelectorAll("[data-yy-avatar]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      });
+    });
+    modal.querySelectorAll("[data-yy-color]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        color = btn.getAttribute("data-yy-color");
+        modal.querySelectorAll("[data-yy-color]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      });
+    });
+    modal.querySelector("[data-yy-cancel]").addEventListener("click", closeModal);
+    modal.querySelector("[data-yy-save]").addEventListener("click", function () {
+      var input = modal.querySelector("#yy-name-input");
+      var newName = (input.value || "").trim().slice(0, 10);
+      var err = modal.querySelector(".yy-error");
+      if (!newName) { err.textContent = "给小朋友起个名字吧。"; input.focus(); return; }
+      if (isCreate) {
+        var np = { id: newId(), name: newName, avatar: avatar, color: color, volume: 150, createdAt: Date.now() };
+        meta.profiles.push(np);
+        saveMeta();
+        closeModal();
+        if (opts.after === "switch") switchTo(np.id);
+        else { renderPicker(); refreshInjected(true); }
+      } else {
+        p.name = newName; p.avatar = avatar; p.color = color;
+        saveMeta();
+        closeModal();
+        renderPicker();
+        refreshInjected(true);
+      }
+    });
+    var input = modal.querySelector("#yy-name-input");
+    if (input) { input.focus(); input.select(); }
+  }
+
+  function openDeleteConfirm(p) {
+    if (meta.profiles.length <= 1) {
+      var m0 = openModal(
+        '<h3 class="font-display">至少保留一个小朋友</h3>' +
+        "<p style=\"font-weight:700;line-height:1.6\">现在只有一个档案，不能删掉哦。想重新开始的话，可以在家长设置里清空这个小朋友的学习记录。</p>" +
+        '<div class="yy-actions"><button type="button" class="yy-btn yy-btn-primary" data-yy-ok>知道啦</button></div>'
+      );
+      m0.querySelector("[data-yy-ok]").addEventListener("click", closeModal);
+      return;
+    }
+    var st = statsOf(p.id);
+    var modal = openModal(
+      '<h3 class="font-display">真的要删除「' + esc(p.name) + "」吗？</h3>" +
+      "<p style=\"font-weight:700;line-height:1.65\">" + esc(p.avatar) + " " + esc(p.name) + " 的学习进度、⭐ " + st.stars +
+      " 颗星星、打卡、每日量、皮肤、册次和自定义单词本都会一起删掉，删了就找不回来啦。其他小朋友的不受影响。</p>" +
+      '<div class="yy-actions">' +
+        '<button type="button" class="yy-btn yy-btn-plain" data-yy-cancel>先不删</button>' +
+        '<button type="button" class="yy-btn yy-btn-danger" data-yy-del>确定删除</button>' +
+      "</div>"
+    );
+    modal.querySelector("[data-yy-cancel]").addEventListener("click", closeModal);
+    modal.querySelector("[data-yy-del]").addEventListener("click", function () {
+      var wasCurrent = p.id === meta.currentId;
+      meta.profiles = meta.profiles.filter(function (x) { return x.id !== p.id; });
+      removeSlot(p.id);
+      closeModal();
+      if (wasCurrent) {
+        meta.currentId = meta.profiles[0].id;
+        loadSlotToActive(meta.currentId);
+        saveMeta();
+        setSkipFlag();
+        window.location.reload();
+      } else {
+        saveMeta();
+        renderPicker();
+        refreshInjected(true);
+      }
+    });
+  }
+
+  /* ============ 注入: 首页切换条 + 家长设置(档案管理/音量) ============ */
+  function homeBarHtml(p) {
+    return '<span class="yy-hb-avatar" style="background:' + esc(p.color) + '" aria-hidden="true">' + esc(p.avatar) + "</span>" +
+      '<span class="yy-hb-text">' + esc(p.name) + " 正在学习</span>" +
+      '<span class="yy-hb-switch">换小朋友 ⇄</span>';
+  }
+  function parentBlockHtml() {
+    var cur = currentProfile();
+    var rows = meta.profiles.map(function (p) {
+      var st = statsOf(p.id);
+      var isCur = p.id === meta.currentId;
+      return '<div class="yy-prow">' +
+        '<span class="yy-pavatar" style="background:' + esc(p.color) + '" aria-hidden="true">' + esc(p.avatar) + "</span>" +
+        '<span class="yy-pinfo"><span class="yy-pname">' + esc(p.name) + (isCur ? ' <span class="yy-badge">当前</span>' : "") + "</span><br />" +
+        '<span class="yy-pstats">⭐ ' + st.stars + " · 学过 " + st.learned + " 个词</span></span>" +
+        (isCur ? "" : '<button type="button" class="yy-pbtn yy-pbtn-main" data-yy-switch="' + p.id + '">切换</button>') +
+        '<button type="button" class="yy-pbtn" data-yy-edit="' + p.id + '">改名/头像</button>' +
+        '<button type="button" class="yy-pbtn yy-pbtn-del" data-yy-del="' + p.id + '">删除</button>' +
+      "</div>";
+    }).join("");
+    return "<h3>👧👦 小朋友档案</h3>" +
+      '<p class="yy-note">每个小朋友的学习进度、星星、打卡、每日量、皮肤、选的册次和自定义单词本都分开保存，互不影响。下面的导出、导入和清空，只针对当前小朋友「' + esc(cur.name) + "」。</p>" +
+      rows +
+      '<div style="margin-top:12px"><button type="button" class="yy-pbtn yy-pbtn-main" data-yy-add-profile>➕ 新建小朋友档案</button></div>' +
+      '<h3 style="margin-top:20px">🔊 声音大小（' + esc(cur.name) + "）</h3>" +
+      '<p class="yy-note">默认已经调得比较大：发音和例句用最大音量，录音回放和音效还会再放大。还是小的话，iPhone 请关掉侧边静音开关，并把媒体音量调高。</p>' +
+      '<div class="yy-vol">' +
+        '<input type="range" min="50" max="200" step="10" value="' + volumePct() + '" data-yy-volume aria-label="声音大小" />' +
+        '<span class="yy-vol-val" data-yy-volume-val>' + volumePct() + "%</span>" +
+        '<button type="button" class="yy-pbtn yy-pbtn-main" data-yy-test>🔊 试听发音</button>' +
+      "</div>";
+  }
+  function bindParentBlock(block) {
+    block.querySelectorAll("[data-yy-switch]").forEach(function (btn) {
+      btn.addEventListener("click", function () { switchTo(btn.getAttribute("data-yy-switch")); });
+    });
+    block.querySelectorAll("[data-yy-edit]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openEditor({ mode: "edit", profile: profileById(btn.getAttribute("data-yy-edit")), after: "stay" }); });
+    });
+    block.querySelectorAll("[data-yy-del]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openDeleteConfirm(profileById(btn.getAttribute("data-yy-del"))); });
+    });
+    var add = block.querySelector("[data-yy-add-profile]");
+    if (add) add.addEventListener("click", function () { openEditor({ mode: "create", after: "stay" }); });
+    var slider = block.querySelector("[data-yy-volume]");
+    var val = block.querySelector("[data-yy-volume-val]");
+    if (slider) {
+      slider.addEventListener("input", function () {
+        var v = Number(slider.value);
+        currentProfile().volume = v;
+        saveMeta();
+        if (val) val.textContent = v + "%";
+      });
+      slider.addEventListener("change", function () { unlockAudio(); playChime(); });
+    }
+    var test = block.querySelector("[data-yy-test]");
+    if (test) test.addEventListener("click", speakTest);
+  }
+
+  var injectedSig = "";
+  function refreshInjected(force) {
+    syncTheme(overlay);
+    var cur = currentProfile();
+    var sig = meta.currentId + "|" + meta.profiles.map(function (p) { return p.id + p.name + p.avatar + p.color; }).join(",");
+    /* 首页: 今日任务卡顶部放切换条 */
+    var task = document.querySelector('section[aria-label="今日任务"]');
+    if (task) {
+      var bar = task.querySelector("#yy-homebar");
+      if (!bar) {
+        bar = document.createElement("button");
+        bar.type = "button";
+        bar.id = "yy-homebar";
+        bar.className = "yy-homebar";
+        bar.addEventListener("click", function () { openPicker(true); });
+        task.insertBefore(bar, task.firstChild);
+        bar.dataset.sig = "";
+      }
+      if (bar.dataset.sig !== sig) {
+        bar.innerHTML = homeBarHtml(cur);
+        bar.setAttribute("aria-label", cur.name + "正在学习，点这里换小朋友");
+        bar.dataset.sig = sig;
+      }
+    }
+    /* 家长设置: 标题下放档案管理 + 音量 */
+    var parent = document.querySelector('section[aria-label="家长设置"]');
+    if (parent) {
+      var block = parent.querySelector("#yy-parent-block");
+      if (!block) {
+        block = document.createElement("div");
+        block.id = "yy-parent-block";
+        block.className = "yy-parent";
+        var h2 = parent.querySelector("h2");
+        if (h2 && h2.nextSibling) parent.insertBefore(block, h2.nextSibling);
+        else parent.appendChild(block);
+        block.dataset.sig = "";
+      }
+      if (force || block.dataset.sig !== sig) {
+        block.innerHTML = parentBlockHtml();
+        bindParentBlock(block);
+        block.dataset.sig = sig;
+      }
+      /* 清空按钮标明只清当前孩子 */
+      parent.querySelectorAll("button").forEach(function (btn) {
+        if (btn.textContent.trim() === "清空全部学习记录…") btn.textContent = "清空「" + cur.name + "」的学习记录…";
+      });
+    }
+    injectedSig = sig;
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target && e.target.closest && e.target.closest("[data-wy-version]")) setSkipFlag();
+  }, true);
+
+  /* 导出文件名带上当前小朋友名字 */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[download]") : null;
+    if (a && /^英语背单词-进度备份-/.test(a.getAttribute("download") || "")) {
+      a.setAttribute("download", a.getAttribute("download").replace("英语背单词-进度备份-", "英语背单词-" + currentProfile().name + "-进度备份-"));
+    }
+  }, true);
+
+  var rafPending = false;
+  function scheduleRefresh() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function () { rafPending = false; refreshInjected(false); });
+  }
+  function startObserver() {
+    if (!document.body) return;
+    new MutationObserver(scheduleRefresh).observe(document.body, { childList: true, subtree: true });
+    refreshInjected(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startObserver);
+  else startObserver();
+
+  /* 打开页面先选小朋友(刚切换完刷新回来的那一次除外) */
+  if (!skipPickerOnce) openPicker(false);
+  window.__yyProfiles = { openPicker: openPicker, meta: function () { return meta; } };
+})();
+</script>
 <!-- waiyan-edition: progress migration by word + version picker -->
 <script>
 (function(){
@@ -217,7 +855,7 @@ elephant /ˈelɪfənt/ 大象`}),r.jsxs("div",{children:[r.jsx("label",{htmlFor:
       try {
         synth.cancel();
         var u = new SpeechSynthesisUtterance(word.replace(/\.\.\./g, " "));
-        u.lang = "en-US"; u.rate = 0.82; u.pitch = 1.1;
+        u.lang = "en-US"; u.rate = 0.82; u.pitch = 1.05; u.volume = 1;
         var v = pickVoice(); if (v) u.voice = v;
         u.onend = function () { finish(true); };
         u.onerror = function () { finish(false); };
@@ -380,7 +1018,12 @@ elephant /ˈelɪfənt/ 大象`}),r.jsxs("div",{children:[r.jsx("label",{htmlFor:
           if (!alive(r.id)) { finish(false); return; }
           var src = r.audioCtx.createBufferSource();
           src.buffer = audioBuf;
-          src.connect(r.audioCtx.destination);
+          var gainNode = r.audioCtx.createGain();
+          gainNode.gain.value = window.__yyGainValue ? window.__yyGainValue() : 1.5;
+          var comp = r.audioCtx.createDynamicsCompressor();
+          comp.threshold.value = -12; comp.knee.value = 6; comp.ratio.value = 12;
+          comp.attack.value = 0.003; comp.release.value = 0.25;
+          src.connect(gainNode); gainNode.connect(comp); comp.connect(r.audioCtx.destination);
           r.playSource = src;
           src.onended = function () { finish(true); };
           src.start();
@@ -390,6 +1033,7 @@ elephant /ˈelɪfənt/ 大象`}),r.jsxs("div",{children:[r.jsx("label",{htmlFor:
       function playViaElement() {
         if (!r.audioUrl) { finish(false); return; }
         var audio = new Audio(r.audioUrl);
+        audio.volume = 1;
         r.audioEl = audio;
         audio.onended = function () { finish(true); };
         audio.onerror = function () { finish(false); };
@@ -422,7 +1066,7 @@ elephant /ˈelɪfənt/ 大象`}),r.jsxs("div",{children:[r.jsx("label",{htmlFor:
         if (alive(id)) setStatus("正在打开麦克风，如果弹出询问，请点「允许」哦。");
       }, 900);
       try {
-        r.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        r.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       } catch (err) { micError = err; }
       clearTimeout(slowTimer);
       if (!alive(id)) { if (r.stream) r.stream.getTracks().forEach(function (t) { t.stop(); }); return; }
