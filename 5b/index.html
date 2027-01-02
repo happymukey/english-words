@@ -1984,7 +1984,7 @@ const LEVELS=[
 ];
 let profile=localStorage.getItem('5b-profile')||'小朋友1';
 const key=()=>'5b-game-'+profile;
-let S=load();
+let S=load();S.plan=S.plan||{};
 function load(){try{return JSON.parse(localStorage.getItem(key()))||{stars:0,best:{},mastery:{},wrong:{}}}catch(e){return{stars:0,best:{},mastery:{},wrong:{}}}}
 function save(){localStorage.setItem(key(),JSON.stringify(S))}
 const $=h=>{document.getElementById('app').innerHTML=h;window.scrollTo(0,0)};
@@ -1996,17 +1996,21 @@ function beep(ok){try{const c=beep.c||(beep.c=new(window.AudioContext||window.we
 function masteredCount(){return Object.values(S.mastery).filter(m=>m.streak>=3).length}
 function home(){
  const wrongN=Object.keys(S.wrong).length;
- $(`<h1>🏆 五级B班 · 期末大闯关</h1><div class="sub">音标 · 五星/三星词 · 语法句型 —— 闯关复习，错题自动回来</div>
+ $(`<h1>🏆 五级B班 · 期末大闯关</h1><div class="sub">🚀 3 天冲刺版：先保五星词+音标+语法，错题自动回来</div>
  <div class="profiles">${['小朋友1','小朋友2'].map(p=>`<button class="pbtn ${p===profile?'on':''}" onclick="setProfile('${p}')">${p==='小朋友1'?'🦊':'🐰'} ${p}</button>`).join('')}</div>
  <div class="stats"><div class="stat"><b>⭐ ${S.stars}</b><span>星星</span></div><div class="stat"><b>${masteredCount()}</b><span>已掌握（连对3次）</span></div><div class="stat"><b>${wrongN}</b><span>待复活错题</span></div></div>
- <div class="card"><div class="row"><button class="btn" style="flex:1" onclick="start('quick')">⚡ 今日速刷 10 题</button>
+ <div class="card" style="background:linear-gradient(135deg,#fff3d6,#ffe3ec)"><h2 style="margin:0 0 4px">🚀 3 天冲刺计划（每天约 15 分钟）</h2>
+ <p class="small" style="margin:0 0 10px">打法：先点🃏知识卡速记 3 分钟，再做当天冲刺 30 题，晚上睡前刷一轮⚡速刷 10 题。正确率 ≥70% 打勾。拓展词只要求认读，不占核心时间。</p>
+ ${[['d1','第 1 天 · 打地基','音标 10 + 五星词 14（含拼写）+ 代词 6'],['d2','第 2 天 · 攻语法','五星词复习 10 + 过去时/三单 12 + 三星词 8'],['d3','第 3 天 · 模拟考','综合 30 题：五星拼写听音 + 语法 + 音标 + 三星']].map(d=>`<button class="level" style="margin:8px 0" onclick="start('${d[0]}')"><span class="ico">${S.plan[d[0]]?'✅':'🎯'}</span><span style="flex:1"><h2>${d[1]}</h2><p>${d[2]}</p></span><span class="go">›</span></button>`).join('')}
+ </div>
+ <div class="card"><div class="row"><button class="btn" style="flex:1" onclick="start('quick')">⚡ 睡前速刷 10 题</button>
  <button class="btn blue" style="flex:1" onclick="start('wrong')" ${wrongN?'':'disabled'}>💪 错题复活（${wrongN}）</button>
  <button class="btn green" style="flex:1" onclick="cards('phonics')">🃏 知识卡速记</button></div>
- <p class="small">速刷优先抽五星词和你错过/没掌握的；每题答完立刻讲为什么，答错的题隔几题再出现一次。进度只存在这台手机浏览器里。</p></div>
+ <p class="small">下面是自由练习。速刷优先抽五星词和你错过/没掌握的；每题答完立刻讲为什么，答错的题隔几题再出现一次。进度只存在这台手机浏览器里。</p></div>
  ${LEVELS.map(l=>`<button class="level" onclick="start('${l.id}')"><span class="ico">${l.ico}</span><span style="flex:1"><h2>${l.name}</h2><p>${l.desc}</p><span class="bar"><i style="width:${S.best[l.id]||0}%"></i></span></span><span class="go">${S.best[l.id]?S.best[l.id]+'%':'›'}</span></button>`).join('')}
  <p class="small center">清单里几处明显笔误已修正：youngest 音标、trainers=运动鞋、theater/theatre 美英标注、several 音标。</p>`);
 }
-function setProfile(p){profile=p;localStorage.setItem('5b-profile',p);S=load();home()}
+function setProfile(p){profile=p;localStorage.setItem('5b-profile',p);S=load();S.plan=S.plan||{};home()}
 /* ---------- question builders ---------- */
 function wordQ(w,allowSpell){
  const pool=DATA.words.filter(x=>x.id!==w.id);
@@ -2032,11 +2036,11 @@ function phonicsQ(p){
  if(t==='letters')return{id:'ph-'+p.symbol,tag:head,prompt:`<span class="big">${esc(p.symbol)}</span>它常见于哪些字母/组合？`,opts:shuffle([p.letters,...shuffle(others).slice(0,3).map(x=>x.letters)]),ans:p.letters,explain:`${p.symbol} 常见字母 ${p.letters}，例词 ${p.examples.join(' / ')}`,say:pick(p.examples)};
  return{id:'ph-'+p.symbol,tag:head,prompt:`<span class="big">${esc(p.symbol)}</span>发音提示是？`,opts:shuffle([p.tip,...shuffle(others).slice(0,3).map(x=>x.tip)]),ans:p.tip,explain:`${p.symbol}：${p.tip}，例词 ${p.examples.join(' / ')}`,say:pick(p.examples)};
 }
-function grammarQ(){
- if(Math.random()<.35){const [a,b]=pick(DATA.irregular);const rev=Math.random()<.5;
+function grammarQ(cats){
+ if(Math.random()<.35&&(!cats||cats.includes('一般过去时'))){const [a,b]=pick(DATA.irregular);const rev=Math.random()<.5;
   const opts=shuffle([rev?a:b,...shuffle(DATA.irregular.filter(x=>x[0]!==a)).slice(0,3).map(x=>rev?x[0]:x[1])]);
   return{id:'irr-'+a,tag:'<span class="qtag">不规则动词过去式</span>',prompt:rev?`<span class="big">${esc(b)}</span>它的原形是？`:`<span class="big">${esc(a)}</span>它的过去式是？`,opts,ans:rev?a:b,explain:`${a} → ${b}（不规则，过去式不以 ed 结尾）`,say:a};}
- const g=pick(GRAMMAR);
+ const g=pick(cats?GRAMMAR.filter(x=>cats.includes(x[0])):GRAMMAR);
  return{id:'gr-'+g[1],tag:`<span class="qtag">语法 · ${g[0]}</span>`,prompt:`<span style="font-size:28px">${esc(g[1])}</span>`,opts:shuffle(g[2]),ans:g[3],explain:g[4]};
 }
 function buildQueue(mode){
@@ -2051,11 +2055,17 @@ function buildQueue(mode){
    const w=DATA.words.find(x=>x.id===id);if(w)return wordQ(w,w.cat==='five');
    const p=DATA.phonics.find(x=>'ph-'+x.symbol===id);if(p)return phonicsQ(p);
    return grammarQ();});}
+ else if(mode==='d1'||mode==='d2'||mode==='d3'){
+   const five=weighted(DATA.words.filter(w=>w.cat==='five'),14),three=weighted(DATA.words.filter(w=>w.cat==='three'),8);
+   if(mode==='d1')qs=[...shuffle(DATA.phonics).slice(0,10).map(phonicsQ),...five.map(w=>wordQ(w,true)),...Array.from({length:6},()=>grammarQ(['人称代词','物主代词','不定代词','反身代词']))];
+   else if(mode==='d2')qs=[...five.slice(0,10).map(w=>wordQ(w,true)),...Array.from({length:12},()=>grammarQ(['was / were','一般过去时','时态对比','第三人称单数'])),...three.map(w=>wordQ(w,false))];
+   else qs=[...five.slice(0,12).map(w=>wordQ(w,true)),...Array.from({length:10},grammarQ),...shuffle(DATA.phonics).slice(0,4).map(phonicsQ),...three.slice(0,4).map(w=>wordQ(w,false))];
+   qs=shuffle(qs);}
  else{const n=mode==='boss'?30:10;
    for(let i=0;i<n;i++){const r=Math.random();
-     if(r<.18)qs.push(phonicsQ(pick(DATA.phonics)));
-     else if(r<.55)qs.push(wordQ(pick(DATA.words.filter(w=>w.cat==='five')),true));
-     else if(r<.78)qs.push(wordQ(pick(DATA.words.filter(w=>w.cat!=='five')),false));
+     if(r<.15)qs.push(phonicsQ(pick(DATA.phonics)));
+     else if(r<.60)qs.push(wordQ(pick(DATA.words.filter(w=>w.cat==='five')),true));
+     else if(r<.75)qs.push(wordQ(pick(DATA.words.filter(w=>w.cat==='three')),false));
      else qs.push(grammarQ());}}
  qs.forEach(q=>{if(q._fix){q.ans=q.opts.find(o=>q._fix.examples.includes(o));delete q._fix}});
  return qs;
@@ -2098,6 +2108,7 @@ function result(){
  const acc=G.total?Math.round(G.right/G.total*100):0;
  const stars=acc>=90?3:acc>=70?2:acc>=50?1:0;S.stars+=stars;
  if(LEVELS.some(l=>l.id===G.mode))S.best[G.mode]=Math.max(S.best[G.mode]||0,acc);
+ if(['d1','d2','d3'].includes(G.mode)&&acc>=70)S.plan[G.mode]=1;
  save();
  const uniq=[...new Map(G.wrongs.map(q=>[q.id,q])).values()];
  $(`<div class="card center"><div style="font-size:56px">${acc>=90?'👑':acc>=70?'🎉':acc>=50?'💪':'🌱'}</div>
