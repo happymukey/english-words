@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>五级B班 · 期末大闯关</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#7ec8ff 0,#bfe9ff 34%,#fff7d6 100%);color:#21304a;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 44px}
+h1{font-size:32px;margin:8px 0 2px;text-align:center}
+.sub{text-align:center;color:#456;font-size:15px;margin-bottom:12px}
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 20px rgba(30,80,140,.16);margin:12px 0}
+.stats{display:flex;gap:10px}.stat{flex:1;background:#fff;border-radius:18px;padding:10px;text-align:center;box-shadow:0 4px 14px rgba(30,80,140,.13)}
+.stat b{font-size:24px;display:block}.stat span{font-size:13px;color:#678}
+.profiles{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.pbtn{border:3px solid transparent;background:#fff;border-radius:999px;padding:9px 18px;font-size:17px;font-weight:700;cursor:pointer}
+.pbtn.on{border-color:#ff9f1a;background:#fff3d6}
+.level{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;cursor:pointer;background:#fff;border-radius:22px;padding:16px;margin:11px 0;box-shadow:0 6px 18px rgba(30,80,140,.15);font-family:inherit}
+.level .ico{font-size:42px}.level h2{margin:0 0 3px;font-size:21px}.level p{margin:0;color:#5b6b82;font-size:14px;line-height:1.45}
+.level .go{margin-left:auto;font-size:26px;color:#ff8c00;font-weight:900}
+.bar{height:10px;background:#e6eef7;border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb020,#ff7a45);border-radius:99px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:16px;padding:14px 18px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;background:#ff9f1a;color:#fff;box-shadow:0 4px 0 #d97c00}
+.btn:active{transform:translateY(2px);box-shadow:none}.btn.blue{background:#2f80ed;box-shadow:0 4px 0 #1c5fb8}.btn.green{background:#20b26b;box-shadow:0 4px 0 #14804b}.btn.ghost{background:#eef4fb;color:#2b4a73;box-shadow:none}.btn:disabled{opacity:.45}
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:16px;margin:6px 2px}
+.qtag{display:inline-block;background:#e8f2ff;color:#1c5fb8;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800}
+.prompt{font-size:26px;font-weight:800;line-height:1.45;margin:14px 0;text-align:center;word-break:break-word}
+.prompt .big{font-size:44px;display:block;margin:6px 0}.prompt .phon{color:#7a8aa0;font-size:19px;font-weight:600}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.opt{border:3px solid #dbe7f5;background:#fbfdff;border-radius:18px;padding:16px 10px;font-size:19px;font-weight:700;cursor:pointer;font-family:inherit;color:#21304a;min-height:64px;word-break:break-word}
+.opt.right{border-color:#20b26b;background:#e6f8ee}.opt.wrong{border-color:#ef4444;background:#ffecec}.opt:disabled{opacity:1}
+.feedback{border-radius:18px;padding:14px;margin-top:14px;font-size:16px;line-height:1.6;display:none}
+.feedback.ok{display:block;background:#e6f8ee}.feedback.no{display:block;background:#fff1f1}
+input.spell{width:100%;font-size:26px;padding:14px;border:3px solid #bcd6f5;border-radius:16px;text-align:center;font-family:inherit;outline:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.tab{white-space:nowrap;border:0;border-radius:999px;padding:9px 15px;background:#eef4fb;font-weight:800;cursor:pointer;font-family:inherit;font-size:15px}.tab.on{background:#ff9f1a;color:#fff}
+.search{width:100%;font-size:17px;padding:12px 14px;border:2px solid #dbe7f5;border-radius:14px;margin:10px 0;font-family:inherit}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kcard{background:#fbfdff;border:2px solid #e2edf9;border-radius:16px;padding:12px;cursor:pointer}.kcard .en{font-size:20px;font-weight:900}.kcard .cn{color:#456;margin-top:2px}.kcard .ph{color:#8aa;font-size:13px}
+.rule{background:#fff8e6;border-left:6px solid #ffb020;border-radius:12px;padding:12px 14px;margin:10px 0;line-height:1.65;font-size:15px}
+.small{font-size:13px;color:#678;line-height:1.6}.center{text-align:center}
+.wrongitem{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf2f8}
+@media(max-width:520px){.opts{grid-template-columns:1fr}.kgrid{grid-template-columns:1fr 1fr}h1{font-size:28px}.prompt{font-size:23px}.prompt .big{font-size:38px}}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const DATA={
+ "phonics": [
+  {
+   "group": "后元音",
+   "symbol": "/ɑː/",
+   "tip": "长音“啊”，嘴巴张大",
+   "letters": "a, ar",
+   "examples": [
+    "car",
+    "far",
+    "arm"
+   ]
+  },
+  {
+   "group": "后元音",
+   "symbol": "/ɔː/",
+   "tip": "长音“喔”，嘴巴圆收",
+   "letters": "or, aw, au",
+   "examples": [
+    "door",
+    "four",
+    "saw"
+   ]
+  },
+  {
+   "group": "后元音",
+   "symbol": "/ʊ/",
+   "tip": "短音“乌”，嘴唇微圆",
+   "letters": "oo, u",
+   "examples": [
+    "book",
+    "look",
+    "foot"
+   ]
+  },
+  {
+   "group": "后元音",
+   "symbol": "/uː/",
+   "tip": "长音“乌”，嘴唇收圆",
+   "letters": "oo, o, u",
+   "examples": [
+    "food",
+    "school",
+    "blue"
+   ]
+  },
+  {
+   "group": "后元音",
+   "symbol": "/ɒ/",
+   "tip": "短音“喔”，嘴巴张大收圆",
+   "letters": "o",
+   "examples": [
+    "hot",
+    "box",
+    "lot"
+   ]
+  },
+  {
+   "group": "中元音",
+   "symbol": "/ɜː/",
+   "tip": "长音轻“呃”，舌身中部抬起",
+   "letters": "ir, ur, er",
+   "examples": [
+    "bird",
+    "nurse",
+    "girl"
+   ]
+  },
+  {
+   "group": "中元音",
+   "symbol": "/ə/",
+   "tip": "短音轻“呃”，弱读央元音",
+   "letters": "a, e, o, er",
+   "examples": [
+    "about",
+    "sofa",
+    "teacher"
+   ]
+  },
+  {
+   "group": "中元音",
+   "symbol": "/ʌ/",
+   "tip": "短音“啊”，嘴巴半开",
+   "letters": "u, o",
+   "examples": [
+    "cup",
+    "bus",
+    "sun"
+   ]
+  },
+  {
+   "group": "双元音 Part 1",
+   "symbol": "/eɪ/",
+   "tip": "近似“诶”，拉长音，嘴角咧开",
+   "letters": "a, ai, ay",
+   "examples": [
+    "cake",
+    "name",
+    "day"
+   ]
+  },
+  {
+   "group": "双元音 Part 1",
+   "symbol": "/aɪ/",
+   "tip": "近似“爱”，嘴巴先张大再收小",
+   "letters": "i, y, igh",
+   "examples": [
+    "like",
+    "bike",
+    "fly"
+   ]
+  },
+  {
+   "group": "双元音 Part 1",
+   "symbol": "/ɔɪ/",
+   "tip": "近似“喔依”，快速连读，先圆嘴再咧开",
+   "letters": "oi, oy",
+   "examples": [
+    "boy",
+    "toy",
+    "joy"
+   ]
+  },
+  {
+   "group": "双元音 Part 1",
+   "symbol": "/əʊ/",
+   "tip": "近似“欧”，轻柔平缓滑动",
+   "letters": "o, ow, oa",
+   "examples": [
+    "nose",
+    "home",
+    "go"
+   ]
+  },
+  {
+   "group": "双元音 Part 1",
+   "symbol": "/aʊ/",
+   "tip": "近似“奥”，大口张嘴再收圆嘴唇",
+   "letters": "ou, ow",
+   "examples": [
+    "cow",
+    "house",
+    "now"
+   ]
+  },
+  {
+   "group": "双元音 Part 2",
+   "symbol": "/ɪə/",
+   "tip": "近似“依尔”，先短音 /ɪ/，再轻滑向 /ə/",
+   "letters": "ear, eer",
+   "examples": [
+    "ear",
+    "near",
+    "deer"
+   ]
+  },
+  {
+   "group": "双元音 Part 2",
+   "symbol": "/eə/",
+   "tip": "近似“诶尔”，先 /e/，再滑向 /ə/",
+   "letters": "air, ear",
+   "examples": [
+    "bear",
+    "chair",
+    "hair"
+   ]
+  },
+  {
+   "group": "双元音 Part 2",
+   "symbol": "/ʊə/",
+   "tip": "近似“乌尔”，先短音 /ʊ/，再轻滑向 /ə/",
+   "letters": "our, oor",
+   "examples": [
+    "tour",
+    "poor",
+    "moor"
+   ]
+  }
+ ],
+ "words": [
+  {
+   "id": "five-1",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "youngest",
+   "phon": "/ˈjʌŋɡɪst/",
+   "pos": "adj. 形容词",
+   "cn": "最年轻的"
+  },
+  {
+   "id": "five-2",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "giraffe",
+   "phon": "/dʒəˈrɑːf/",
+   "pos": "n. 名词",
+   "cn": "长颈鹿"
+  },
+  {
+   "id": "five-3",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "wide",
+   "phon": "/waɪd/",
+   "pos": "adj. 形容词",
+   "cn": "宽的"
+  },
+  {
+   "id": "five-4",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "zebra",
+   "phon": "/ˈzebrə/",
+   "pos": "n. 名词",
+   "cn": "斑马"
+  },
+  {
+   "id": "five-5",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "waterhole",
+   "phon": "/ˈwɔːtəhəʊl/",
+   "pos": "n. 名词",
+   "cn": "水潭，水洼"
+  },
+  {
+   "id": "five-6",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "mouth",
+   "phon": "/maʊθ/",
+   "pos": "n. 名词",
+   "cn": "嘴"
+  },
+  {
+   "id": "five-7",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "thirsty",
+   "phon": "/ˈθɜː(r)sti/",
+   "pos": "adj. 形容词",
+   "cn": "口渴的"
+  },
+  {
+   "id": "five-8",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "carefully",
+   "phon": "/ˈkeəfəli/",
+   "pos": "adv. 副词",
+   "cn": "仔细地，小心地"
+  },
+  {
+   "id": "five-9",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "get into",
+   "phon": "/ˈɪntuː/",
+   "pos": "短语",
+   "cn": "进入"
+  },
+  {
+   "id": "five-10",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "call out to",
+   "phon": "/kɔːl/",
+   "pos": "短语",
+   "cn": "叫出来"
+  },
+  {
+   "id": "five-11",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "over and over again",
+   "phon": "/əˈgen/",
+   "pos": "短语",
+   "cn": "一次又一次"
+  },
+  {
+   "id": "five-12",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "sore throat",
+   "phon": "/θrəʊt/",
+   "pos": "短语",
+   "cn": "咽痛"
+  },
+  {
+   "id": "five-13",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "stay in bed",
+   "phon": "/steɪ/",
+   "pos": "短语",
+   "cn": "待在床上"
+  },
+  {
+   "id": "five-14",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "better",
+   "phon": "/ˈbetə(r)/",
+   "pos": "adj. 形容词",
+   "cn": "有好转的"
+  },
+  {
+   "id": "five-15",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "look after",
+   "phon": "/ˈɑːftə(r)/",
+   "pos": "短语",
+   "cn": "照顾"
+  },
+  {
+   "id": "five-16",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "walk across",
+   "phon": "/əˈkrɒs/",
+   "pos": "短语",
+   "cn": "走着穿过"
+  },
+  {
+   "id": "five-17",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "walk along",
+   "phon": "/əˈlɒŋ/",
+   "pos": "短语",
+   "cn": "沿着……走"
+  },
+  {
+   "id": "five-18",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "on her way to",
+   "phon": "/weɪ/",
+   "pos": "短语",
+   "cn": "在她去……的路上"
+  },
+  {
+   "id": "five-19",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "be late for",
+   "phon": "/leɪt/",
+   "pos": "短语",
+   "cn": "（做……）迟到"
+  },
+  {
+   "id": "five-20",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "sometimes",
+   "phon": "/ˈsʌmtaɪmz/",
+   "pos": "adv. 副词",
+   "cn": "有时候"
+  },
+  {
+   "id": "five-21",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "swoop-swooped",
+   "phon": "/swuːp/",
+   "pos": "v. 动词",
+   "cn": "向……俯冲"
+  },
+  {
+   "id": "five-22",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "magpie",
+   "phon": "/ˈmæɡpaɪ/",
+   "pos": "n. 名词",
+   "cn": "喜鹊"
+  },
+  {
+   "id": "five-23",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "scare-scared",
+   "phon": "/skeə(r)/",
+   "pos": "v. 动词",
+   "cn": "使……受到惊吓"
+  },
+  {
+   "id": "five-24",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "cub",
+   "phon": "/kʌb/",
+   "pos": "n. 名词",
+   "cn": "幼崽"
+  },
+  {
+   "id": "five-25",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "took(take) care of",
+   "phon": "/keə(r)/",
+   "pos": "固定搭配",
+   "cn": "照顾，照料"
+  },
+  {
+   "id": "five-26",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "themselves",
+   "phon": "/ðəmˈselvz/",
+   "pos": "pron. 代词",
+   "cn": "他[她，它]们自己"
+  },
+  {
+   "id": "five-27",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "nearer and nearer",
+   "phon": "/nɪə(r)/",
+   "pos": "固定搭配",
+   "cn": "越来越近"
+  },
+  {
+   "id": "five-28",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "woke(wake) up",
+   "phon": "/wəʊk/",
+   "pos": "固定搭配",
+   "cn": "醒来，叫醒"
+  },
+  {
+   "id": "five-29",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "heavy",
+   "phon": "/ˈhevi/",
+   "pos": "adj. 形容词",
+   "cn": "沉重的"
+  },
+  {
+   "id": "five-30",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "race over",
+   "phon": "/reɪs/",
+   "pos": "固定搭配",
+   "cn": "跑到，赶到"
+  },
+  {
+   "id": "five-31",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "scare … away",
+   "phon": "/skeə(r)/",
+   "pos": "固定搭配",
+   "cn": "吓跑……"
+  },
+  {
+   "id": "five-32",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "turn",
+   "phon": "/tɜːn/",
+   "pos": "v. 动词",
+   "cn": "转身"
+  },
+  {
+   "id": "five-33",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "a little bit",
+   "phon": "/ˈlɪtl/",
+   "pos": "固定搭配",
+   "cn": "一点，有点"
+  },
+  {
+   "id": "five-34",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "scared",
+   "phon": "/skeəd/",
+   "pos": "adj. 形容词",
+   "cn": "害怕的"
+  },
+  {
+   "id": "five-35",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "more",
+   "phon": "/mɔː/",
+   "pos": "adj. 形容词",
+   "cn": "更多的"
+  },
+  {
+   "id": "five-36",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "before",
+   "phon": "/bɪˈfɔː(r)/",
+   "pos": "adv. 副词",
+   "cn": "在……之前"
+  },
+  {
+   "id": "five-37",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "pleased",
+   "phon": "/pliːzd/",
+   "pos": "adj. 形容词",
+   "cn": "高兴的"
+  },
+  {
+   "id": "five-38",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "make up the bed",
+   "phon": "/meɪk/",
+   "pos": "固定搭配",
+   "cn": "整理床铺"
+  },
+  {
+   "id": "five-39",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "much better",
+   "phon": "/ˈbetə(r)/",
+   "pos": "固定搭配",
+   "cn": "好（太）多了"
+  },
+  {
+   "id": "five-40",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "smell",
+   "phon": "/smel/",
+   "pos": "v. 动词",
+   "cn": "嗅；闻"
+  },
+  {
+   "id": "five-41",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "secret",
+   "phon": "/ˈsiːkrət/",
+   "pos": "adj. 形容词",
+   "cn": "秘密的"
+  },
+  {
+   "id": "five-42",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "cave",
+   "phon": "/keɪv/",
+   "pos": "n. 名词",
+   "cn": "洞穴；山洞"
+  },
+  {
+   "id": "five-43",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "holiday",
+   "phon": "/ˈhɒlədeɪ/",
+   "pos": "n. 名词",
+   "cn": "假日；假期"
+  },
+  {
+   "id": "five-44",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "other things",
+   "phon": "/ˈʌðə θɪŋz/",
+   "pos": "固定搭配",
+   "cn": "其他东西"
+  },
+  {
+   "id": "five-45",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "work hard",
+   "phon": "/hɑːd/",
+   "pos": "固定搭配",
+   "cn": "努力工作"
+  },
+  {
+   "id": "five-46",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "everywhere",
+   "phon": "/ˈevriweə(r)/",
+   "pos": "adv. 副词",
+   "cn": "到处"
+  },
+  {
+   "id": "five-47",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "dark",
+   "phon": "/dɑːk/",
+   "pos": "adj. 形容词",
+   "cn": "深色的；黑暗的"
+  },
+  {
+   "id": "five-48",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "something",
+   "phon": "/ˈsʌmθɪŋ/",
+   "pos": "pron. 代词",
+   "cn": "某物，某事"
+  },
+  {
+   "id": "five-49",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "airport",
+   "phon": "/ˈeəpɔːt/",
+   "pos": "n. 名词",
+   "cn": "机场"
+  },
+  {
+   "id": "five-50",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "people",
+   "phon": "/ˈpiːpl/",
+   "pos": "n. 名词",
+   "cn": "人，人们"
+  },
+  {
+   "id": "five-51",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "silly",
+   "phon": "/ˈsɪli/",
+   "pos": "adj. 形容词",
+   "cn": "愚蠢的，可笑的"
+  },
+  {
+   "id": "five-52",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "helicopter",
+   "phon": "/ˈhelɪkɒptə(r)/",
+   "pos": "n. 名词",
+   "cn": "直升机"
+  },
+  {
+   "id": "five-53",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "pilot",
+   "phon": "/ˈpaɪlət/",
+   "pos": "n. 名词",
+   "cn": "飞行员"
+  },
+  {
+   "id": "five-54",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "truck",
+   "phon": "/trʌk/",
+   "pos": "n. 名词",
+   "cn": "卡车"
+  },
+  {
+   "id": "five-55",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "lift",
+   "phon": "/lɪft/",
+   "pos": "v. 动词",
+   "cn": "举起，提升"
+  },
+  {
+   "id": "five-56",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "roof",
+   "phon": "/ruːf/",
+   "pos": "n. 名词",
+   "cn": "屋顶；顶部"
+  },
+  {
+   "id": "five-57",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "notice",
+   "phon": "/ˈnəʊtɪs/",
+   "pos": "n. 名词",
+   "cn": "通知"
+  },
+  {
+   "id": "five-58",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "ticket",
+   "phon": "/ˈtɪkɪt/",
+   "pos": "n. 名词",
+   "cn": "票"
+  },
+  {
+   "id": "five-59",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "lucky",
+   "phon": "/ˈlʌki/",
+   "pos": "adj. 形容词",
+   "cn": "幸运的"
+  },
+  {
+   "id": "five-60",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "field",
+   "phon": "/fiːld/",
+   "pos": "n. 名词",
+   "cn": "球场；场地"
+  },
+  {
+   "id": "five-61",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "step",
+   "phon": "/step/",
+   "pos": "n. 名词",
+   "cn": "阶梯；台阶"
+  },
+  {
+   "id": "five-62",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "pick (picked)",
+   "phon": "/pɪk/",
+   "pos": "v. 动词",
+   "cn": "挑选"
+  },
+  {
+   "id": "five-63",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "another",
+   "phon": "/əˈnʌðə(r)/",
+   "pos": "adj. 形容词",
+   "cn": "另一个的"
+  },
+  {
+   "id": "five-64",
+   "cat": "five",
+   "catLabel": "五星词",
+   "en": "cheer (cheered)",
+   "phon": "/tʃɪə(r)/",
+   "pos": "v. 动词",
+   "cn": "为……欢呼"
+  },
+  {
+   "id": "three-1",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "push",
+   "phon": "/pʊʃ/",
+   "pos": "v. 动词",
+   "cn": "推"
+  },
+  {
+   "id": "three-2",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "drink-drank",
+   "phon": "/drɪŋk/",
+   "pos": "v. 动词",
+   "cn": "喝"
+  },
+  {
+   "id": "three-3",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "see-saw-seen",
+   "phon": "/siː/",
+   "pos": "v. 动词",
+   "cn": "看见"
+  },
+  {
+   "id": "three-4",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "not … any more",
+   "phon": "/ˈeni/",
+   "pos": "固定搭配",
+   "cn": "不再……"
+  },
+  {
+   "id": "three-5",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "at last",
+   "phon": "/lɑːst/",
+   "pos": "短语",
+   "cn": "最终"
+  },
+  {
+   "id": "three-6",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "as wide as",
+   "phon": "/waɪd/",
+   "pos": "短语",
+   "cn": "尽可能宽地"
+  },
+  {
+   "id": "three-7",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "had great fun",
+   "phon": "/greɪt/",
+   "pos": "短语",
+   "cn": "玩得开心"
+  },
+  {
+   "id": "three-8",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "woke up",
+   "phon": "/wəʊk/",
+   "pos": "短语",
+   "cn": "醒来"
+  },
+  {
+   "id": "three-9",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "huff",
+   "phon": "/hʌf/",
+   "pos": "v. 动词",
+   "cn": "吹气"
+  },
+  {
+   "id": "three-10",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "puff",
+   "phon": "/pʌf/",
+   "pos": "v. 动词",
+   "cn": "喷气；喘气"
+  },
+  {
+   "id": "three-11",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "clap-clapped（过去式）",
+   "phon": "/klæp/",
+   "pos": "v. 动词",
+   "cn": "鼓掌"
+  },
+  {
+   "id": "three-12",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "made a video",
+   "phon": "/ˈvɪdiəʊ/",
+   "pos": "短语",
+   "cn": "录像"
+  },
+  {
+   "id": "three-13",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "play a trick on",
+   "phon": "/trɪk/",
+   "pos": "短语",
+   "cn": "捉弄……"
+  },
+  {
+   "id": "three-14",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "came back with",
+   "phon": "/wɪð/",
+   "pos": "短语",
+   "cn": "带着……回来"
+  },
+  {
+   "id": "three-15",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "stay away from",
+   "phon": "/frɒm/",
+   "pos": "短语",
+   "cn": "远离……"
+  },
+  {
+   "id": "three-16",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "in the middle of",
+   "phon": "/ˈmɪdl/",
+   "pos": "短语",
+   "cn": "在……中间"
+  },
+  {
+   "id": "three-17",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "be scared of",
+   "phon": "/skeə(r)d/",
+   "pos": "短语",
+   "cn": "害怕……"
+  },
+  {
+   "id": "three-18",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "miss-missed",
+   "phon": "/mɪs/",
+   "pos": "v. 动词",
+   "cn": "错过"
+  },
+  {
+   "id": "three-19",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "buffalo",
+   "phon": "/ˈbʌfələʊ/",
+   "pos": "n. 名词",
+   "cn": "水牛，野牛"
+  },
+  {
+   "id": "three-20",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "bush(es)",
+   "phon": "/bʊʃ/",
+   "pos": "n. 名词",
+   "cn": "灌木，矮树丛"
+  },
+  {
+   "id": "three-21",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "herd",
+   "phon": "/hɜːd/",
+   "pos": "n. 名词",
+   "cn": "兽群，畜群"
+  },
+  {
+   "id": "three-22",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "cross",
+   "phon": "/krɒs/",
+   "pos": "adj. 形容词",
+   "cn": "生气的"
+  },
+  {
+   "id": "three-23",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "horn",
+   "phon": "/hɔːn/",
+   "pos": "n. 名词",
+   "cn": "角"
+  },
+  {
+   "id": "three-24",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "roar",
+   "phon": "/rɔː(r)/",
+   "pos": "v. 动词",
+   "cn": "咆哮；吼叫"
+  },
+  {
+   "id": "three-25",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "spaghetti",
+   "phon": "/spəˈɡeti/",
+   "pos": "n. 名词",
+   "cn": "意大利面"
+  },
+  {
+   "id": "three-26",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "each",
+   "phon": "/iːtʃ/",
+   "pos": "det./pron. 限定词/代词",
+   "cn": "每，各自"
+  },
+  {
+   "id": "three-27",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "hope",
+   "phon": "/həʊp/",
+   "pos": "v. 动词",
+   "cn": "希望"
+  },
+  {
+   "id": "three-28",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "until",
+   "phon": "/ʌnˈtɪl/",
+   "pos": "prep. 介词",
+   "cn": "到……为止"
+  },
+  {
+   "id": "three-29",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "beside",
+   "phon": "/bɪˈsaɪd/",
+   "pos": "prep. 介词",
+   "cn": "在旁边"
+  },
+  {
+   "id": "three-30",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "slip(slipped)",
+   "phon": "/slɪp/",
+   "pos": "v. 动词",
+   "cn": "滑倒；滑动"
+  },
+  {
+   "id": "three-31",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "notice",
+   "phon": "/ˈnəʊtɪs/",
+   "pos": "n. 名词",
+   "cn": "指示牌"
+  },
+  {
+   "id": "three-32",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "track",
+   "phon": "/træk/",
+   "pos": "n. 名词",
+   "cn": "踪迹；轨道"
+  },
+  {
+   "id": "three-33",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "remember",
+   "phon": "/rɪˈmembə(r)/",
+   "pos": "v. 动词",
+   "cn": "记得"
+  },
+  {
+   "id": "three-34",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "soon",
+   "phon": "/suːn/",
+   "pos": "adv. 副词",
+   "cn": "不久；马上"
+  },
+  {
+   "id": "three-35",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "muddy",
+   "phon": "/ˈmʌdi/",
+   "pos": "adj. 形容词",
+   "cn": "泥泞的"
+  },
+  {
+   "id": "three-36",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "glow-worm",
+   "phon": "/ˈɡləʊ wɜːm/",
+   "pos": "n. 名词",
+   "cn": "萤火虫"
+  },
+  {
+   "id": "three-37",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "forget",
+   "phon": "/fəˈɡet/",
+   "pos": "v. 动词",
+   "cn": "忘记"
+  },
+  {
+   "id": "three-38",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "side",
+   "phon": "/saɪd/",
+   "pos": "n. 名词",
+   "cn": "面；边"
+  },
+  {
+   "id": "three-39",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "runway",
+   "phon": "/ˈrʌnweɪ/",
+   "pos": "n. 名词",
+   "cn": "跑道，滑道"
+  },
+  {
+   "id": "three-40",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "shed",
+   "phon": "/ʃed/",
+   "pos": "n. 名词",
+   "cn": "棚，库"
+  },
+  {
+   "id": "three-41",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "build",
+   "phon": "/bɪld/",
+   "pos": "v. 动词",
+   "cn": "建造"
+  },
+  {
+   "id": "three-42",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "wave",
+   "phon": "/weɪv/",
+   "pos": "v. 动词",
+   "cn": "摇动；挥手示意"
+  },
+  {
+   "id": "three-43",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "ground",
+   "phon": "/ɡraʊnd/",
+   "pos": "n. 名词",
+   "cn": "球场"
+  },
+  {
+   "id": "three-44",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "winner",
+   "phon": "/ˈwɪnə(r)/",
+   "pos": "n. 名词",
+   "cn": "获胜者"
+  },
+  {
+   "id": "three-45",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "jersey",
+   "phon": "/ˈdʒɜːzi/",
+   "pos": "n. 名词",
+   "cn": "足球衫"
+  },
+  {
+   "id": "three-46",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "shake (shaking)",
+   "phon": "/ʃeɪk/",
+   "pos": "v. 动词",
+   "cn": "颤抖"
+  },
+  {
+   "id": "three-47",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "together",
+   "phon": "/təˈɡeðə(r)/",
+   "pos": "adv. 副词",
+   "cn": "一起"
+  },
+  {
+   "id": "three-48",
+   "cat": "three",
+   "catLabel": "三星词",
+   "en": "captain",
+   "phon": "/ˈkæptɪn/",
+   "pos": "n. 名词",
+   "cn": "队长"
+  },
+  {
+   "id": "school-1",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "learn",
+   "phon": "/lɜːn/",
+   "pos": "v. 动词",
+   "cn": "学习"
+  },
+  {
+   "id": "school-2",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "read books",
+   "phon": "/riːd bʊks/",
+   "pos": "短语",
+   "cn": "看书"
+  },
+  {
+   "id": "school-3",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "reading a book",
+   "phon": "/ˈriːdɪŋ ə bʊk/",
+   "pos": "短语",
+   "cn": "（正在）看书"
+  },
+  {
+   "id": "school-4",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "dirty",
+   "phon": "/ˈdɜːti/",
+   "pos": "adj. 形容词",
+   "cn": "脏的"
+  },
+  {
+   "id": "school-5",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "sing",
+   "phon": "/sɪŋ/",
+   "pos": "v. 动词",
+   "cn": "唱歌"
+  },
+  {
+   "id": "school-6",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "song",
+   "phon": "/sɒŋ/",
+   "pos": "n. 名词",
+   "cn": "歌、歌曲"
+  },
+  {
+   "id": "school-7",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "front",
+   "phon": "/frʌnt/",
+   "pos": "n. 名词",
+   "cn": "前面、正面"
+  },
+  {
+   "id": "school-8",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "schedule",
+   "phon": "/ˈʃedjuːl/",
+   "pos": "n. 名词",
+   "cn": "计划表"
+  },
+  {
+   "id": "school-9",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "shy",
+   "phon": "/ʃaɪ/",
+   "pos": "adj. 形容词",
+   "cn": "害羞的"
+  },
+  {
+   "id": "school-10",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "wonderful",
+   "phon": "/ˈwʌndəfəl/",
+   "pos": "adj. 形容词",
+   "cn": "绝妙的"
+  },
+  {
+   "id": "school-11",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "onion",
+   "phon": "/ˈʌnjən/",
+   "pos": "n. 名词",
+   "cn": "洋葱"
+  },
+  {
+   "id": "school-12",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "clock",
+   "phon": "/klɒk/",
+   "pos": "n. 名词",
+   "cn": "钟表"
+  },
+  {
+   "id": "school-13",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "salad",
+   "phon": "/ˈsæləd/",
+   "pos": "n. 名词",
+   "cn": "蔬菜色拉"
+  },
+  {
+   "id": "school-14",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "sandwich",
+   "phon": "/ˈsænwɪdʒ/",
+   "pos": "n. 名词",
+   "cn": "三明治"
+  },
+  {
+   "id": "school-15",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "robot",
+   "phon": "/ˈrəʊbɒt/",
+   "pos": "n. 名词",
+   "cn": "机器人"
+  },
+  {
+   "id": "school-16",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "boating",
+   "phon": "/ˈbəʊtɪŋ/",
+   "pos": "n. 名词",
+   "cn": "划船"
+  },
+  {
+   "id": "school-17",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "fresh",
+   "phon": "/freʃ/",
+   "pos": "adj. 形容词",
+   "cn": "新鲜的"
+  },
+  {
+   "id": "school-18",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "hard-working",
+   "phon": "/ˌhɑːdˈwɜːkɪŋ/",
+   "pos": "adj. 形容词",
+   "cn": "勤奋的"
+  },
+  {
+   "id": "school-19",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "picnic",
+   "phon": "/ˈpɪknɪk/",
+   "pos": "n. 名词",
+   "cn": "野餐"
+  },
+  {
+   "id": "school-20",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "go boating",
+   "phon": "/ɡəʊ ˈbəʊtɪŋ/",
+   "pos": "短语",
+   "cn": "去划船"
+  },
+  {
+   "id": "school-21",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "go on a picnic",
+   "phon": "/ɡəʊ ɒn ə ˈpɪknɪk/",
+   "pos": "短语",
+   "cn": "去野餐"
+  },
+  {
+   "id": "school-22",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "high",
+   "phon": "/haɪ/",
+   "pos": "adj. 形容词",
+   "cn": "高的"
+  },
+  {
+   "id": "school-23",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "mountain",
+   "phon": "/ˈmaʊntɪn/",
+   "pos": "n. 名词",
+   "cn": "（高）山"
+  },
+  {
+   "id": "school-24",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "play football",
+   "phon": "/pleɪ ˈfʊtbɔːl/",
+   "pos": "短语",
+   "cn": "踢足球"
+  },
+  {
+   "id": "school-25",
+   "cat": "school",
+   "catLabel": "校内拓展",
+   "en": "play sports",
+   "phon": "/pleɪ spɔːts/",
+   "pos": "短语",
+   "cn": "做运动"
+  },
+  {
+   "id": "flyers-1",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "meal",
+   "phon": "/miːl/",
+   "pos": "n. 名词",
+   "cn": "一顿饭"
+  },
+  {
+   "id": "flyers-2",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "yoghurt",
+   "phon": "/ˈjɒɡət/",
+   "pos": "n. 名词",
+   "cn": "酸奶（英式）"
+  },
+  {
+   "id": "flyers-3",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "medicine",
+   "phon": "/ˈmedɪsən/",
+   "pos": "n. 名词",
+   "cn": "药、药物"
+  },
+  {
+   "id": "flyers-4",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "bandage",
+   "phon": "/ˈbændɪdʒ/",
+   "pos": "n. 名词",
+   "cn": "绷带"
+  },
+  {
+   "id": "flyers-5",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "X-ray",
+   "phon": "/ˈeksreɪ/",
+   "pos": "n. 名词",
+   "cn": "X射线、X光"
+  },
+  {
+   "id": "flyers-6",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "costume",
+   "phon": "/ˈkɒstjuːm/",
+   "pos": "n. 名词",
+   "cn": "服装"
+  },
+  {
+   "id": "flyers-7",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "screen",
+   "phon": "/skriːn/",
+   "pos": "n. 名词",
+   "cn": "银幕；屏幕"
+  },
+  {
+   "id": "flyers-8",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "theater",
+   "phon": "/ˈθɪətə(r)/",
+   "pos": "n. 名词",
+   "cn": "电影院（美式）"
+  },
+  {
+   "id": "flyers-9",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "theatre",
+   "phon": "/ˈθɪətə(r)/",
+   "pos": "n. 名词",
+   "cn": "电影院（英式）"
+  },
+  {
+   "id": "flyers-10",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "belt",
+   "phon": "/belt/",
+   "pos": "n. 名词",
+   "cn": "腰带"
+  },
+  {
+   "id": "flyers-11",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "pajamas",
+   "phon": "/pəˈdʒɑːməz/",
+   "pos": "n. 名词",
+   "cn": "睡衣裤（美式）"
+  },
+  {
+   "id": "flyers-12",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "pyjamas",
+   "phon": "/pɪˈdʒɑːməz/",
+   "pos": "n. 名词",
+   "cn": "睡衣裤（英式）"
+  },
+  {
+   "id": "flyers-13",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "pocket",
+   "phon": "/ˈpɒkɪt/",
+   "pos": "n. 名词",
+   "cn": "口袋"
+  },
+  {
+   "id": "flyers-14",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "bracelet",
+   "phon": "/ˈbreɪslət/",
+   "pos": "n. 名词",
+   "cn": "手镯"
+  },
+  {
+   "id": "flyers-15",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "uniform",
+   "phon": "/ˈjuːnɪfɔːm/",
+   "pos": "n. 名词",
+   "cn": "制服"
+  },
+  {
+   "id": "flyers-16",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "several",
+   "phon": "/ˈsevrəl/",
+   "pos": "adj. 形容词",
+   "cn": "一些；几个"
+  },
+  {
+   "id": "flyers-17",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "group",
+   "phon": "/ɡruːp/",
+   "pos": "n. 名词",
+   "cn": "组、群"
+  },
+  {
+   "id": "flyers-18",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "time",
+   "phon": "/taɪm/",
+   "pos": "n. 名词",
+   "cn": "时间"
+  },
+  {
+   "id": "flyers-19",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "later",
+   "phon": "/ˈleɪtə(r)/",
+   "pos": "adv. 副词",
+   "cn": "晚些时候"
+  },
+  {
+   "id": "flyers-20",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "how long",
+   "phon": "/haʊ lɒŋ/",
+   "pos": "短语",
+   "cn": "多长；多久"
+  },
+  {
+   "id": "flyers-21",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "tent",
+   "phon": "/tent/",
+   "pos": "n. 名词",
+   "cn": "帐篷"
+  },
+  {
+   "id": "flyers-22",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "rucksack",
+   "phon": "/ˈrʌksæk/",
+   "pos": "n. 名词",
+   "cn": "背包"
+  },
+  {
+   "id": "flyers-23",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "flashlight",
+   "phon": "/ˈflæʃlaɪt/",
+   "pos": "n. 名词",
+   "cn": "手电筒（美式）"
+  },
+  {
+   "id": "flyers-24",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "torch",
+   "phon": "/tɔːtʃ/",
+   "pos": "n. 名词",
+   "cn": "手电筒（英式）"
+  },
+  {
+   "id": "flyers-25",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "view",
+   "phon": "/vjuː/",
+   "pos": "n. 名词",
+   "cn": "景象"
+  },
+  {
+   "id": "flyers-26",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "air",
+   "phon": "/eə(r)/",
+   "pos": "n. 名词",
+   "cn": "空气"
+  },
+  {
+   "id": "flyers-27",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "ambulance",
+   "phon": "/ˈæmbjələns/",
+   "pos": "n. 名词",
+   "cn": "救护车"
+  },
+  {
+   "id": "flyers-28",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "railway",
+   "phon": "/ˈreɪlweɪ/",
+   "pos": "n. 名词",
+   "cn": "铁路"
+  },
+  {
+   "id": "flyers-29",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "platform",
+   "phon": "/ˈplætfɔːm/",
+   "pos": "n. 名词",
+   "cn": "平台"
+  },
+  {
+   "id": "flyers-30",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "fire engine",
+   "phon": "/ˈfaɪə endʒɪn/",
+   "pos": "短语",
+   "cn": "消防车"
+  },
+  {
+   "id": "flyers-31",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "fire truck",
+   "phon": "/ˈfaɪə trʌk/",
+   "pos": "短语",
+   "cn": "消防车"
+  },
+  {
+   "id": "flyers-32",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "football",
+   "phon": "/ˈfʊtbɔːl/",
+   "pos": "n. 名词",
+   "cn": "足球"
+  },
+  {
+   "id": "flyers-33",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "stadium",
+   "phon": "/ˈsteɪdiəm/",
+   "pos": "n. 名词",
+   "cn": "体育场"
+  },
+  {
+   "id": "flyers-34",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "trainers",
+   "phon": "/ˈtreɪnəz/",
+   "pos": "n. 名词",
+   "cn": "运动鞋（英式）"
+  },
+  {
+   "id": "flyers-35",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "score",
+   "phon": "/skɔː(r)/",
+   "pos": "v. 动词",
+   "cn": "（比赛、考试中）得（分）"
+  },
+  {
+   "id": "flyers-36",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "club",
+   "phon": "/klʌb/",
+   "pos": "n. 名词",
+   "cn": "俱乐部；社团"
+  },
+  {
+   "id": "flyers-37",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "competition",
+   "phon": "/ˌkɒmpəˈtɪʃən/",
+   "pos": "n. 名词",
+   "cn": "竞争；比赛"
+  },
+  {
+   "id": "flyers-38",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "college",
+   "phon": "/ˈkɒlɪdʒ/",
+   "pos": "n. 名词",
+   "cn": "大学；学院"
+  },
+  {
+   "id": "flyers-39",
+   "cat": "flyers",
+   "catLabel": "YLE Flyers 拓展",
+   "en": "university",
+   "phon": "/ˌjuːnɪˈvɜːsəti/",
+   "pos": "n. 名词",
+   "cn": "大学"
+  }
+ ],
+ "irregular": [
+  [
+   "begin",
+   "began"
+  ],
+  [
+   "break",
+   "broke"
+  ],
+  [
+   "go",
+   "went"
+  ],
+  [
+   "see",
+   "saw"
+  ],
+  [
+   "cut",
+   "cut"
+  ],
+  [
+   "come",
+   "came"
+  ],
+  [
+   "make",
+   "made"
+  ],
+  [
+   "sit",
+   "sat"
+  ],
+  [
+   "drink",
+   "drank"
+  ],
+  [
+   "eat",
+   "ate"
+  ],
+  [
+   "fly",
+   "flew"
+  ],
+  [
+   "know",
+   "knew"
+  ],
+  [
+   "buy",
+   "bought"
+  ],
+  [
+   "catch",
+   "caught"
+  ],
+  [
+   "stand",
+   "stood"
+  ],
+  [
+   "tell",
+   "told"
+  ],
+  [
+   "write",
+   "wrote"
+  ],
+  [
+   "get",
+   "got"
+  ],
+  [
+   "read",
+   "read"
+  ],
+  [
+   "do",
+   "did"
+  ],
+  [
+   "put",
+   "put"
+  ],
+  [
+   "have",
+   "had"
+  ],
+  [
+   "win",
+   "won"
+  ],
+  [
+   "take",
+   "took"
+  ]
+ ]
+};
+const EMOJI={giraffe:'🦒',zebra:'🦓',waterhole:'💧',mouth:'👄',thirsty:'🥤',magpie:'🐦',cub:'🐻',heavy:'🏋️',scared:'😱',pleased:'😊',smell:'👃',cave:'🕳️',holiday:'🏖️',dark:'🌑',airport:'✈️',people:'👥',silly:'🤪',helicopter:'🚁',pilot:'👨‍✈️',truck:'🚚',roof:'🏠',ticket:'🎫',lucky:'🍀',field:'🏟️',step:'🪜',buffalo:'🐃',bush:'🌿',herd:'🐄',horn:'🦄',roar:'🦁',spaghetti:'🍝',muddy:'🟤','glow-worm':'✨',runway:'🛬',shed:'🏚️',winner:'🏆',jersey:'👕',captain:'🧢',learn:'📚',dirty:'🧦',sing:'🎤',song:'🎵',clock:'🕐',salad:'🥗',sandwich:'🥪',robot:'🤖',boating:'🚣',fresh:'🌱',picnic:'🧺',mountain:'⛰️',meal:'🍽️',yoghurt:'🥛',medicine:'💊',bandage:'🩹','x-ray':'🩻',costume:'👗',screen:'📺',theater:'🎬',theatre:'🎬',belt:'👖',pajamas:'🌙',pyjamas:'🌙',pocket:'👛',bracelet:'📿',uniform:'🎓',tent:'⛺',rucksack:'🎒',flashlight:'🔦',torch:'🔦',view:'🌄',air:'💨',ambulance:'🚑',railway:'🚆',platform:'🚉',football:'⚽',stadium:'🏟️',trainers:'👟',club:'🏫',competition:'🏅',college:'🏫',university:'🎓',push:'✋',drink:'🥛',hope:'🌈',wave:'👋',build:'🏗️',shake:'🫨',together:'🤝',remember:'🧠',forget:'💭',secret:'🤫',wide:'↔️',youngest:'👶',carefully:'🧐',better:'💪',sometimes:'🔁',before:'⏮️',more:'➕',everywhere:'🌍',something:'❓',another:'🔂',notice:'📌',track:'🛤️',ground:'🌱',schedule:'🗓️',shy:'🙈',wonderful:'🌟',onion:'🧅',high:'⬆️',group:'👥',time:'⏰',later:'⏭️',score:'🎯',several:'🔢',beside:'↔️',soon:'🔜',side:'◐',cross:'😠',until:'⏳'};
+const GRAMMAR=[
+['人称代词','___ am a doctor.（我）',['I','me','my','mine'],'I','主格作主语放句首：I am... 口诀：动前主。'],
+['人称代词','Can you help ___?（我）',['I','me','my','mine'],'me','动词 help 后用宾格 me。口诀：动后宾。'],
+['人称代词','___ are very nice.（你）',['You','Your','Yours','Me'],'You','句首作主语用主格 You。'],
+['人称代词','The cake is for ___.（你）',['you','your','yours','I'],'you','介词 for 后用宾格，you 的主格宾格同形。'],
+['人称代词','___ is my sister.（她）',['She','Her','Hers','Him'],'She','句首主语用 She。'],
+['人称代词','I know ___.（他）',['he','him','his','her'],'him','动词 know 后用宾格 him。'],
+['人称代词','___ like English.（他们）',['They','Them','Their','Theirs'],'They','句首主语用 They。'],
+['人称代词','Please give it to ___.（他们）',['they','them','their','theirs'],'them','介词 to 后用宾格 them。'],
+['人称代词','___ are good friends.（我们）',['We','Us','Our','Ours'],'We','句首主语用 We。'],
+['人称代词','Come with ___.（我们）',['we','us','our','ours'],'us','介词 with 后用宾格 us。'],
+['物主代词','This is ___ pen.（我的）',['my','mine','me','I'],'my','名词 pen 前用形容词性物主代词 my。'],
+['物主代词','This pen is ___.（我的）',['my','mine','me','I'],'mine','后面没有名词，用名词性物主代词 mine = my pen。'],
+['物主代词','These are ___ books.（你的）',['your','yours','you','yourselves'],'your','名词 books 前用 your。'],
+['物主代词','Those bags are ___.（他们的）',['their','theirs','them','they'],'theirs','后面没有名词，用 theirs = their bags。'],
+['物主代词','___ name is Tom.（他的）',['His','Him','He','Hers'],'His','名词 name 前用 his。'],
+['物主代词','The red bag is ___.（她的）',['her','hers','she','him'],'hers','句末无名词，用 hers。'],
+['物主代词','公式：名词性物主代词 = ？',['形容词性物主代词 + 名词','主格 + 动词','宾格 + 名词','形容词 + 副词'],'形容词性物主代词 + 名词','mine = my + 名词所指的东西。'],
+['不定代词','I will get you ___ to eat.（某物）',['something','anything','nothing','everything'],'something','肯定句里“某物”用 something。'],
+['不定代词','___ began to laugh.（每个人）',['Everyone','Something','Nothing','Anything'],'Everyone','指人用 everyone = everybody。'],
+['不定代词','指物的 no- 类是哪个？',['nothing','nobody','no one','someone'],'nothing','no- 指物 nothing，指人 nobody / no one。'],
+['不定代词','指人的 any- 类是哪个？',['anybody / anyone','anything','something','everything'],'anybody / anyone','any- 指人 anybody/anyone，指物 anything。'],
+['不定代词','There is ___ in the box. It is empty.（没有东西）',['nothing','something','everything','anything'],'nothing','空盒子＝没有东西，nothing。'],
+['反身代词','I ___ can make it.（我自己）',['myself','yourself','himself','themselves'],'myself','I 对应 myself。'],
+['反身代词','They took care of ___.（他们自己）',['themselves','themself','yourself','ourselves'],'themselves','they 对应 themselves（五星词！）。'],
+['反身代词','Help ___ to some cake.（请自便）',['yourself','myself','himself','itself'],'yourself','固定搭配 help yourself 请自便。'],
+['反身代词','Enjoy ___!（玩得开心，对一个人说）',['yourself','yourselves','myself','themselves'],'yourself','enjoy yourself 玩得开心；对多人才用 yourselves。'],
+['反身代词','She made it for ___.（她自己）',['herself','himself','itself','yourself'],'herself','she 对应 herself。'],
+['反身代词','We did it ___.（我们自己）',['ourselves','ourself','themselves','yourselves'],'ourselves','we 对应 ourselves。'],
+['was / were','He ___ tired last night.',['was','were','is','are'],'was','过去 + 单数 he，用 was。'],
+['was / were','The weather ___ not good last week.',['was','were','is','are'],'was','weather 单数、过去，用 was。'],
+['was / were','— ___ you late yesterday? — No, I wasn’t.',['Was','Were','Are','Did'],'Were','you 过去用 were，疑问句把 were 提前。'],
+['was / were','— Where ___ Kate one hour ago?',['was','were','are','did'],'was','Kate 单数、过去，用 was。'],
+['was / were','They ___ at school yesterday.',['were','was','are','is'],'were','they 过去用 were。'],
+['was / were','am / is 的过去式是？',['was','were','did','been'],'was','am/is → was；are → were。'],
+['一般过去时','He ___ to school yesterday.',['went','go','goes','going'],'went','yesterday 过去时，go → went（不规则）。'],
+['一般过去时','She ___ go to school yesterday.（否定）',['didn’t','doesn’t','wasn’t','isn’t'],'didn’t','过去否定 didn’t + 动词原形 go。'],
+['一般过去时','___ he go to school yesterday?',['Did','Does','Was','Do'],'Did','过去疑问 Did + 主语 + 原形。'],
+['一般过去时','What ___ he do yesterday?',['did','does','was','do'],'did','特殊疑问 + did + 主语 + 原形 do。'],
+['一般过去时','walk 的过去式？',['walked','walkd','woked','walking'],'walked','直去双变①：直接加 ed。'],
+['一般过去时','dance 的过去式？',['danced','danceed','dancd','dances'],'danced','直去双变②：去不发音 e 加 ed。'],
+['一般过去时','stop 的过去式？',['stopped','stoped','stops','stoping'],'stopped','直去双变③：辅元辅双写末字母加 ed。'],
+['一般过去时','study 的过去式？',['studied','studyed','studys','studying'],'studied','直去双变④：辅音+y 变 i 加 ed。'],
+['一般过去时','cry 的过去式？',['cried','cryed','crys','crying'],'cried','辅音 + y，变 y 为 i 加 ed。'],
+['一般过去时','play 的过去式？',['played','plaied','plays','playd'],'played','元音 + y，直接加 ed（不双变）。'],
+['时态对比','He ___ cats every day.',['likes','liked','like','liking'],'likes','every day 一般现在时，he 三单 likes。'],
+['时态对比','He ___ to school two days ago.',['went','goes','go','going'],'went','two days ago 过去标志，用 went。'],
+['时态对比','下列哪个是过去时标志词？',['yesterday','often','every day','sometimes'],'yesterday','yesterday / ago / last... 是过去标志。'],
+['时态对比','下列哪个是现在时标志词？',['every week','yesterday','last month','two days ago'],'every week','every... / often / sometimes 是现在时标志。'],
+['时态对比','be 句型肯变否口诀？',['be 加 not','找助动词','be 前提','加 ed'],'be 加 not','be 句型：肯变否 be 加 not，肯变疑 be 前提。'],
+['时态对比','V 句型过去时肯变疑，助动词用？',['did','does','do','was'],'did','过去时助动词 did，后面动词用原形。'],
+['第三人称单数','like → 三单？',['likes','likees','likies','liking'],'likes','一般动词直接加 s。'],
+['第三人称单数','watch → 三单？',['watches','watchs','watchies','watching'],'watches','ch 结尾加 es。'],
+['第三人称单数','go → 三单？',['goes','gos','goies','going'],'goes','o 结尾加 es。'],
+['第三人称单数','study → 三单？',['studies','studys','studyies','studying'],'studies','辅音 + y 变 i 加 es。'],
+['第三人称单数','fly → 三单？',['flies','flys','flyes','flying'],'flies','辅音 + y 变 i 加 es。'],
+['第三人称单数','have → 三单？',['has','haves','havees','having'],'has','特殊变化 have → has。'],
+['第三人称单数','get → 三单？',['gets','getes','getties','getting'],'gets','一般动词直接加 s。'],
+];
+const RULES=[
+['人称代词','动前主，动后介后宾。I 无论在哪都大写。主格 I/we/you/he/she/it/they；宾格 me/us/you/him/her/it/them。'],
+['物主代词','名词性 = 形容词性 + 名词（mine = my pen）。形容词性放名词前（my pen），名词性后面不再加名词（This is mine.）。'],
+['不定代词','some- / any- / no- / every- × 指人(-body/-one) / 指物(-thing)：something、anyone、nothing、everyone。'],
+['反身代词','myself / yourself / himself / herself / itself / ourselves / yourselves / themselves。固定搭配 help yourself、enjoy yourself、for oneself。'],
+['was / were','am/is → was，are → were。肯定 主语+was/were；否定 +not；疑问 Was/Were 提前。'],
+['一般过去时 V 句型','肯定用过去式；否定 didn’t + 原形；疑问 Did + 主语 + 原形。did 后面一定是原形！'],
+['规则过去式 · 直去双变','①直接加 ed（walked）②去 e 加 ed（danced）③辅元辅双写加 ed（stopped）④辅音+y 变 i 加 ed（studied）。'],
+['现在 vs 过去','现在：often / every day；过去：yesterday / ago / last...。be 句型 be 加 not、be 前提；V 句型找助动词 do/does/did。'],
+['第三人称单数','一般加 s（likes）；s/x/sh/ch/o 结尾加 es（watches, goes）；辅音+y 变 i 加 es（studies）；have → has。'],
+];
+const LEVELS=[
+{id:'phonics',ico:'🗣️',name:'第 1 关 · 音标岛',desc:'16 个音标：听例词、选音标、认字母组合',n:15},
+{id:'five',ico:'⭐',name:'第 2 关 · 五星词大作战',desc:'64 个五星词：听说读写都要会，含拼写题',n:20},
+{id:'more',ico:'🌿',name:'第 3 关 · 三星与拓展森林',desc:'三星 48 + 校内拓展 25 + Flyers 39，认义认读',n:20},
+{id:'grammar',ico:'🏰',name:'第 4 关 · 语法城堡',desc:'代词、was/were、过去时、三单，含不规则动词',n:20},
+{id:'boss',ico:'👑',name:'期末 Boss · 综合闯关',desc:'全部知识点混合 30 题，错题会回来找你',n:30},
+];
+let profile=localStorage.getItem('5b-profile')||'小朋友1';
+const key=()=>'5b-game-'+profile;
+let S=load();
+function load(){try{return JSON.parse(localStorage.getItem(key()))||{stars:0,best:{},mastery:{},wrong:{}}}catch(e){return{stars:0,best:{},mastery:{},wrong:{}}}}
+function save(){localStorage.setItem(key(),JSON.stringify(S))}
+const $=h=>{document.getElementById('app').innerHTML=h;window.scrollTo(0,0)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/[-–]/g,' '));u.lang='en-US';u.rate=.85;u.volume=1;const v=speechSynthesis.getVoices().find(v=>/^en[-_]US/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function beep(ok){try{const c=beep.c||(beep.c=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=ok?880:220;g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.25);o.start();o.stop(c.currentTime+.25)}catch(e){}}
+function masteredCount(){return Object.values(S.mastery).filter(m=>m.streak>=3).length}
+function home(){
+ const wrongN=Object.keys(S.wrong).length;
+ $(`<h1>🏆 五级B班 · 期末大闯关</h1><div class="sub">音标 · 五星/三星词 · 语法句型 —— 闯关复习，错题自动回来</div>
+ <div class="profiles">${['小朋友1','小朋友2'].map(p=>`<button class="pbtn ${p===profile?'on':''}" onclick="setProfile('${p}')">${p==='小朋友1'?'🦊':'🐰'} ${p}</button>`).join('')}</div>
+ <div class="stats"><div class="stat"><b>⭐ ${S.stars}</b><span>星星</span></div><div class="stat"><b>${masteredCount()}</b><span>已掌握（连对3次）</span></div><div class="stat"><b>${wrongN}</b><span>待复活错题</span></div></div>
+ <div class="card"><div class="row"><button class="btn" style="flex:1" onclick="start('quick')">⚡ 今日速刷 10 题</button>
+ <button class="btn blue" style="flex:1" onclick="start('wrong')" ${wrongN?'':'disabled'}>💪 错题复活（${wrongN}）</button>
+ <button class="btn green" style="flex:1" onclick="cards('phonics')">🃏 知识卡速记</button></div>
+ <p class="small">速刷优先抽五星词和你错过/没掌握的；每题答完立刻讲为什么，答错的题隔几题再出现一次。进度只存在这台手机浏览器里。</p></div>
+ ${LEVELS.map(l=>`<button class="level" onclick="start('${l.id}')"><span class="ico">${l.ico}</span><span style="flex:1"><h2>${l.name}</h2><p>${l.desc}</p><span class="bar"><i style="width:${S.best[l.id]||0}%"></i></span></span><span class="go">${S.best[l.id]?S.best[l.id]+'%':'›'}</span></button>`).join('')}
+ <p class="small center">清单里几处明显笔误已修正：youngest 音标、trainers=运动鞋、theater/theatre 美英标注、several 音标。</p>`);
+}
+function setProfile(p){profile=p;localStorage.setItem('5b-profile',p);S=load();home()}
+/* ---------- question builders ---------- */
+function wordQ(w,allowSpell){
+ const pool=DATA.words.filter(x=>x.id!==w.id);
+ const distract=(f)=>shuffle([...new Set(shuffle(pool).map(f))].filter(v=>v&&v!==f(w))).slice(0,3);
+ const base=w.en.split(/[-(]/)[0].trim();
+ const emoji=EMOJI[base.toLowerCase()]||'⭐';
+ const types=['en2cn','cn2en','listen','pos'];
+ if(allowSpell&&/^[A-Za-z][A-Za-z-]*$/.test(w.en)&&w.en.length>=4)types.push('spell','spell');
+ const t=pick(types);
+ const head=`<span class="qtag">${w.catLabel}</span>`;
+ if(t==='en2cn')return{id:w.id,tag:head,prompt:`${emoji}<span class="big">${esc(w.en)}</span><span class="phon">${esc(w.phon)} ${esc(w.pos)}</span><br>它是什么意思？`,opts:shuffle([w.cn,...distract(x=>x.cn)]),ans:w.cn,explain:`${w.en} ${w.phon} ${w.pos} = ${w.cn}`,say:base};
+ if(t==='cn2en')return{id:w.id,tag:head,prompt:`${emoji}<span class="big" style="font-size:34px">${esc(w.cn)}</span>英文怎么说？`,opts:shuffle([w.en,...distract(x=>x.en)]),ans:w.en,explain:`${w.cn} = ${w.en} ${w.phon}`,say:base};
+ if(t==='listen')return{id:w.id,tag:head,prompt:`👂 听发音，选出你听到的词<br><button class="btn blue" style="margin-top:12px" onclick="speak('${esc(base)}')">🔊 再听一次</button>`,opts:shuffle([w.en,...distract(x=>x.en)]),ans:w.en,explain:`你听到的是 ${w.en} ${w.phon} = ${w.cn}`,say:base,autoSay:base};
+ if(t==='pos')return{id:w.id,tag:head,prompt:`<span class="big">${esc(w.en)}</span>${esc(w.cn)}<br>它的词性是？`,opts:shuffle([w.pos,...shuffle([...new Set(DATA.words.map(x=>x.pos))].filter(p=>p!==w.pos)).slice(0,3)]),ans:w.pos,explain:`${w.en} 是 ${w.pos}，意思：${w.cn}`,say:base};
+ return{id:w.id,tag:head,prompt:`✏️ 拼写：${emoji} ${esc(w.cn)}<br><span class="phon">${esc(w.phon)} · ${w.en.length} 个字母 · 首字母 ${w.en[0]}</span>`,spell:w.en.toLowerCase(),ans:w.en,explain:`正确拼写：${w.en} ${w.phon} = ${w.cn}`,say:base};
+}
+function phonicsQ(p){
+ const others=DATA.phonics.filter(x=>x.symbol!==p.symbol);
+ const t=pick(['ex2sym','sym2ex','letters','tip']);
+ const head=`<span class="qtag">音标 · ${p.group}</span>`;
+ if(t==='ex2sym'){const ex=pick(p.examples);return{id:'ph-'+p.symbol,tag:head,prompt:`<span class="big">${esc(ex)}</span>这个词里含哪个音？<br><button class="btn blue" style="margin-top:10px" onclick="speak('${esc(ex)}')">🔊 听一听</button>`,opts:shuffle([p.symbol,...shuffle(others).slice(0,3).map(x=>x.symbol)]),ans:p.symbol,explain:`${ex} 含 ${p.symbol}（${p.tip}），常见字母 ${p.letters}，例词 ${p.examples.join(' / ')}`,say:ex,autoSay:ex}}
+ if(t==='sym2ex')return{id:'ph-'+p.symbol,tag:head,prompt:`<span class="big">${esc(p.symbol)}</span>哪个例词含这个音？`,opts:shuffle([pick(p.examples),...shuffle(others).slice(0,3).map(x=>pick(x.examples))]),ans:null,explain:`${p.symbol}：${p.tip}，例词 ${p.examples.join(' / ')}`,say:pick(p.examples),_fix:p};
+ if(t==='letters')return{id:'ph-'+p.symbol,tag:head,prompt:`<span class="big">${esc(p.symbol)}</span>它常见于哪些字母/组合？`,opts:shuffle([p.letters,...shuffle(others).slice(0,3).map(x=>x.letters)]),ans:p.letters,explain:`${p.symbol} 常见字母 ${p.letters}，例词 ${p.examples.join(' / ')}`,say:pick(p.examples)};
+ return{id:'ph-'+p.symbol,tag:head,prompt:`<span class="big">${esc(p.symbol)}</span>发音提示是？`,opts:shuffle([p.tip,...shuffle(others).slice(0,3).map(x=>x.tip)]),ans:p.tip,explain:`${p.symbol}：${p.tip}，例词 ${p.examples.join(' / ')}`,say:pick(p.examples)};
+}
+function grammarQ(){
+ if(Math.random()<.35){const [a,b]=pick(DATA.irregular);const rev=Math.random()<.5;
+  const opts=shuffle([rev?a:b,...shuffle(DATA.irregular.filter(x=>x[0]!==a)).slice(0,3).map(x=>rev?x[0]:x[1])]);
+  return{id:'irr-'+a,tag:'<span class="qtag">不规则动词过去式</span>',prompt:rev?`<span class="big">${esc(b)}</span>它的原形是？`:`<span class="big">${esc(a)}</span>它的过去式是？`,opts,ans:rev?a:b,explain:`${a} → ${b}（不规则，过去式不以 ed 结尾）`,say:a};}
+ const g=pick(GRAMMAR);
+ return{id:'gr-'+g[1],tag:`<span class="qtag">语法 · ${g[0]}</span>`,prompt:`<span style="font-size:28px">${esc(g[1])}</span>`,opts:shuffle(g[2]),ans:g[3],explain:g[4]};
+}
+function buildQueue(mode){
+ const weak=id=>{const m=S.mastery[id];return !m||m.streak<3};
+ const weighted=(arr,n)=>shuffle(arr).sort((a,b)=>(weak(b.id||b)-weak(a.id||a))).slice(0,n);
+ let qs=[];
+ if(mode==='phonics')qs=shuffle(DATA.phonics).slice(0,15).map(phonicsQ);
+ else if(mode==='five')qs=weighted(DATA.words.filter(w=>w.cat==='five'),20).map(w=>wordQ(w,true));
+ else if(mode==='more')qs=weighted(DATA.words.filter(w=>w.cat!=='five'),20).map(w=>wordQ(w,false));
+ else if(mode==='grammar')qs=Array.from({length:20},grammarQ);
+ else if(mode==='wrong'){const ids=Object.keys(S.wrong);qs=shuffle(ids).slice(0,20).map(id=>{
+   const w=DATA.words.find(x=>x.id===id);if(w)return wordQ(w,w.cat==='five');
+   const p=DATA.phonics.find(x=>'ph-'+x.symbol===id);if(p)return phonicsQ(p);
+   return grammarQ();});}
+ else{const n=mode==='boss'?30:10;
+   for(let i=0;i<n;i++){const r=Math.random();
+     if(r<.18)qs.push(phonicsQ(pick(DATA.phonics)));
+     else if(r<.55)qs.push(wordQ(pick(DATA.words.filter(w=>w.cat==='five')),true));
+     else if(r<.78)qs.push(wordQ(pick(DATA.words.filter(w=>w.cat!=='five')),false));
+     else qs.push(grammarQ());}}
+ qs.forEach(q=>{if(q._fix){q.ans=q.opts.find(o=>q._fix.examples.includes(o));delete q._fix}});
+ return qs;
+}
+/* ---------- game ---------- */
+let G=null;
+function start(mode){G={mode,queue:buildQueue(mode),i:0,score:0,combo:0,right:0,total:0,wrongs:[],answered:false};if(!G.queue.length){home();return}showQ()}
+function showQ(){
+ const q=G.queue[G.i];G.answered=false;
+ const pct=Math.round(G.i/G.queue.length*100);
+ $(`<div class="hud"><button class="btn ghost" onclick="home()">‹ 首页</button><span>❤️ ${Math.max(0,5-G.wrongs.length)}　🔥 连对 ${G.combo}</span><span>${G.i+1} / ${G.queue.length}</span></div>
+ <div class="bar"><i style="width:${pct}%"></i></div>
+ <div class="card"><div class="center">${q.tag}</div><div class="prompt">${q.prompt}</div>
+ ${q.spell?`<input class="spell" id="spell" autocomplete="off" autocapitalize="none" placeholder="在这里拼写" onkeydown="if(event.key==='Enter')answerSpell()"><div class="row" style="margin-top:12px"><button class="btn" style="flex:1" onclick="answerSpell()">检查</button><button class="btn blue" onclick="speak('${esc(q.say||'')}')">🔊 听发音</button></div>`
+ :`<div class="opts">${q.opts.map((o,i)=>`<button class="opt" id="opt${i}" onclick="answer(${i})">${esc(o)}</button>`).join('')}</div>`}
+ <div class="feedback" id="fb"></div>
+ <div class="row" id="nextrow" style="margin-top:14px;display:none"><button class="btn green" style="flex:1" onclick="next()">下一题 ›</button></div></div>`);
+ if(q.autoSay)setTimeout(()=>speak(q.autoSay),350);
+ const inp=document.getElementById('spell');if(inp)inp.focus();
+}
+function judge(ok,q,chosen){
+ G.answered=true;G.total++;
+ const m=S.mastery[q.id]||(S.mastery[q.id]={c:0,w:0,streak:0});
+ if(ok){G.right++;G.combo++;G.score+=10+Math.min(10,G.combo*2);m.c++;m.streak++;delete S.wrong[q.id]}
+ else{G.combo=0;m.w++;m.streak=0;S.wrong[q.id]=1;G.wrongs.push(q);
+   if(G.queue.length<60)G.queue.splice(Math.min(G.queue.length,G.i+4),0,{...q,_retry:true});}
+ save();beep(ok);if(q.say)speak(q.say);
+ const fb=document.getElementById('fb');
+ fb.className='feedback '+(ok?'ok':'no');
+ fb.innerHTML=`${ok?'🎉 答对啦！+'+(10+Math.min(10,G.combo*2))+' 分':'💡 没关系，记住它：'}<br>${esc(q.explain)}${ok?'':'<br><span class="small">这题隔几题会再出现一次，答对就能复活。</span>'}`;
+ document.getElementById('nextrow').style.display='flex';
+}
+function answer(i){if(G.answered)return;const q=G.queue[G.i];const chosen=q.opts[i];const ok=chosen===q.ans;
+ q.opts.forEach((o,j)=>{const el=document.getElementById('opt'+j);el.disabled=true;if(o===q.ans)el.classList.add('right');else if(j===i)el.classList.add('wrong')});
+ judge(ok,q,chosen)}
+function answerSpell(){if(G.answered)return;const q=G.queue[G.i];const v=document.getElementById('spell').value.trim().toLowerCase();if(!v)return;
+ document.getElementById('spell').disabled=true;judge(v===q.spell,q,v)}
+function next(){G.i++;if(G.i>=G.queue.length)result();else showQ()}
+function result(){
+ const acc=G.total?Math.round(G.right/G.total*100):0;
+ const stars=acc>=90?3:acc>=70?2:acc>=50?1:0;S.stars+=stars;
+ if(LEVELS.some(l=>l.id===G.mode))S.best[G.mode]=Math.max(S.best[G.mode]||0,acc);
+ save();
+ const uniq=[...new Map(G.wrongs.map(q=>[q.id,q])).values()];
+ $(`<div class="card center"><div style="font-size:56px">${acc>=90?'👑':acc>=70?'🎉':acc>=50?'💪':'🌱'}</div>
+ <h1 style="font-size:28px">${acc>=90?'太厉害了！':acc>=70?'闯关成功！':acc>=50?'不错，再练练！':'别灰心，错题就是宝藏'}</h1>
+ <p style="font-size:19px">答对 ${G.right} / ${G.total} 题 · 正确率 <b>${acc}%</b> · 得分 ${G.score}<br>${'⭐'.repeat(stars)}${stars?' +'+stars+' 星':''}</p>
+ <div class="row" style="justify-content:center"><button class="btn" onclick="start('${G.mode}')">🔁 再来一轮</button>
+ ${uniq.length?`<button class="btn blue" onclick="start('wrong')">💪 只练错题</button>`:''}
+ <button class="btn ghost" onclick="home()">回首页</button></div></div>
+ ${uniq.length?`<div class="card"><h2 style="margin-top:0">📝 本轮错题（点 🔊 听发音）</h2>${uniq.map(q=>`<div class="wrongitem"><span>${esc(q.explain)}</span>${q.say?`<button class="btn blue" style="padding:8px 12px" onclick="speak('${esc(q.say)}')">🔊</button>`:''}</div>`).join('')}</div>`:''}`);
+}
+/* ---------- knowledge cards ---------- */
+let cardTab='phonics';
+function cards(tab){cardTab=tab||cardTab;
+ const tabs=[['phonics','🗣️ 音标'],['five','⭐ 五星词'],['more','🌿 三星+拓展'],['grammar','🏰 语法口诀']];
+ let body='';
+ if(cardTab==='phonics')body=`<div class="kgrid">${DATA.phonics.map(p=>`<div class="kcard" onclick="speak('${esc(p.examples[0])}')"><div class="en">${esc(p.symbol)}</div><div class="cn">${esc(p.tip)}</div><div class="ph">${esc(p.group)} · ${esc(p.letters)}</div><div>${p.examples.map(esc).join(' · ')} 🔊</div></div>`).join('')}</div>`;
+ else if(cardTab==='grammar')body=RULES.map(r=>`<div class="rule"><b>${esc(r[0])}</b><br>${esc(r[1])}</div>`).join('')+
+  `<div class="rule"><b>不规则动词过去式（24 个）</b><br>${DATA.irregular.map(x=>x[0]+'→'+x[1]).join('　')}</div>`;
+ else{const list=DATA.words.filter(w=>cardTab==='five'?w.cat==='five':w.cat!=='five');
+  body=`<input class="search" placeholder="🔍 搜英文或中文" oninput="filterCards(this.value)"><div class="kgrid" id="kgrid">${list.map(kcard).join('')}</div>`;}
+ $(`<div class="hud"><button class="btn ghost" onclick="home()">‹ 首页</button><span>🃏 知识卡速记</span><span></span></div>
+ <div class="card"><div class="tabs">${tabs.map(t=>`<button class="tab ${t[0]===cardTab?'on':''}" onclick="cards('${t[0]}')">${t[1]}</button>`).join('')}</div>
+ <p class="small">点卡片听发音。先速记一遍，再去闯关，记得快得多。</p>${body}</div>`);
+}
+function kcard(w){const base=w.en.split(/[-(]/)[0].trim();return`<div class="kcard" data-s="${esc((w.en+' '+w.cn).toLowerCase())}" onclick="speak('${esc(base)}')"><div class="en">${EMOJI[base.toLowerCase()]||'⭐'} ${esc(w.en)}</div><div class="ph">${esc(w.phon)} ${esc(w.pos)} · ${esc(w.catLabel)}</div><div class="cn">${esc(w.cn)} 🔊</div></div>`}
+function filterCards(v){v=v.trim().toLowerCase();document.querySelectorAll('#kgrid .kcard').forEach(el=>el.style.display=el.dataset.s.includes(v)?'':'none')}
+home();
+</script></body></html>
